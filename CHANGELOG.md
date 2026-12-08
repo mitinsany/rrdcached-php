@@ -6,6 +6,12 @@ is used.
 
 ## [9.0.0] - 2026-12-08
 
+### Review fixes
+
+- Snapshot command arguments and enforce standalone CREATE -O before all option operands, including raw batches.
+- Accept named IPv6 scopes; handle the daemon recursive-create hint without desynchronizing following responses.
+- Bound the complete FETCHBIN wire response, including metadata, descriptors, values and terminators, to 64 MiB.
+
 ### Changed
 
 Use PHP 8.0 constructor property promotion for immutable-by-API response/batch result objects and client/exception dependencies. Dispatch text versus binary responses with match. Public parameter names are regression-tested as named-argument contracts; the stream backing field is explicitly mixed with resource PHPDoc.
