@@ -5,14 +5,17 @@ namespace RrdCached;
 /** A validated protocol command, independent of a connection. */
 class Command
 {
+    /** @internal */
+    const NAMES = ['HELP', 'STATS', 'CREATE', 'UPDATE', 'FLUSH', 'FLUSHALL',
+        'PENDING', 'FORGET', 'QUEUE', 'FETCH', 'INFO', 'FIRST', 'LAST', 'QUIT', 'BATCH'];
+    /** @internal */
+    const BATCH_COMMANDS = ['CREATE', 'UPDATE', 'FLUSH', 'FORGET'];
     private $name;
     private $arguments;
 
     public function __construct($name, array $arguments = [])
     {
-        $names = ['HELP', 'STATS', 'CREATE', 'UPDATE', 'FLUSH', 'FLUSHALL',
-            'PENDING', 'FORGET', 'QUEUE', 'FETCH', 'INFO', 'FIRST', 'LAST', 'QUIT', 'BATCH'];
-        if (!is_string($name) || !in_array(strtoupper($name), $names, true)) {
+        if (!is_string($name) || !in_array(strtoupper($name), self::NAMES, true)) {
             throw new \InvalidArgumentException('Unsupported command name');
         }
         foreach ($arguments as $argument) {
@@ -61,6 +64,6 @@ class Command
 
     public function isBatchAllowed()
     {
-        return in_array($this->name, ['CREATE', 'UPDATE', 'FLUSH', 'FORGET'], true);
+        return in_array($this->name, self::BATCH_COMMANDS, true);
     }
 }

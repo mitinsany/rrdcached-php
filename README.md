@@ -1,7 +1,7 @@
 # rrdcached-php
 
 A synchronous TCP/Unix client for RRDCacheD with explicit errors and batches.
-This release targets PHP 5.5–8.6; earlier tagged majors retain older PHP support. Release preparation is in
+This release targets PHP 5.6–8.6; earlier tagged majors retain older PHP support. Release preparation is in
 progress; compatibility claims for a release are backed by its own CI results.
 
 ```php

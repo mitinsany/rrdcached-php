@@ -87,4 +87,18 @@ class BatchTest extends TestCase
         $this->assertThrows('InvalidArgumentException', function () use ($batch) { $batch->add(new Command('STATS')); });
         $this->assertThrows('InvalidArgumentException', function () use ($batch) { $batch->add(new Command('QUIT')); });
     }
+
+    public function testVariadicBatchFactoryPreservesOrderAndValidatesCommands()
+    {
+        $transport = new ScriptedTransport(["0 go\n", "0 done\n"]);
+        $client = new Client($transport);
+        $client->connect();
+        $batch = Batch::of(Command::update('x', ['1700000000:1']), new Command('FLUSH', ['x']));
+        $this->assertTrue($client->executeBatch($batch)->isSuccess());
+        $this->assertSame(["BATCH\n", "UPDATE x 1700000000:1\n", "FLUSH x\n", ".\n"], $transport->writes);
+        $this->assertTrue($client->executeBatch(Batch::of())->isSuccess());
+        $this->assertThrows('InvalidArgumentException', function () {
+            Batch::of(new Command('FLUSH', ['x']), new Command('STATS'));
+        });
+    }
 }
