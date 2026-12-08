@@ -51,4 +51,27 @@ class ModernValueTest extends TestCase
             $this->assertThrows('Error', function () use ($value) { $value->unexpected = 'extra state'; });
         }
     }
+
+    public function testComputedConnectionStateCannotBeAssignedOrBecomeStale(): void
+    {
+        require_once dirname(__DIR__).'/Support/ScriptedTransport.php';
+        $client = new \RrdCached\Client(new ScriptedTransport([]));
+        $this->assertFalse($client->connected);
+        $client->connect();
+        $this->assertTrue($client->connected);
+        $this->assertThrows('Error', function () use ($client) { $client->connected = false; });
+        $client->close();
+        $this->assertFalse($client->connected);
+    }
+
+    public function testBatchCommandsAreReadableButWritableOnlyThroughBatchMethods(): void
+    {
+        $command = new Command('FLUSH', ['x']);
+        $batch = \RrdCached\Batch::of($command);
+        $this->assertSame([$command], $batch->commands);
+        $this->assertThrows('Error', function () use ($batch) { $batch->commands = []; });
+        $this->assertThrows('Error', function () use ($batch, $command) { $batch->commands[] = $command; });
+        $batch->add($command);
+        $this->assertCount(2, $batch->commands);
+    }
 }

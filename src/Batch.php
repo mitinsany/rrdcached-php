@@ -7,7 +7,7 @@ namespace RrdCached;
 /** Local collection; constructing it never changes connection state. */
 class Batch
 {
-    private array $commands = [];
+    public private(set) array $commands = [];
 
     public static function of(Command ...$commands): self
     {

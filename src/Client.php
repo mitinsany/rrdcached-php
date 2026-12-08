@@ -10,6 +10,10 @@ use RrdCached\Exception\ServerException;
 /** Synchronous operations. Server errors never create or retry files implicitly. */
 class Client
 {
+    /** Computed from the transport; never a duplicate connection flag. */
+    public bool $connected {
+        get => $this->transport->isConnected();
+    }
     private readonly ResponseReader $reader;
 
     public function __construct(private readonly TransportInterface $transport)
@@ -24,7 +28,7 @@ class Client
 
     public function connect(): void { $this->transport->connect(); }
     public function close(): void { $this->transport->close(); }
-    public function isConnected(): bool { return $this->transport->isConnected(); }
+    public function isConnected(): bool { return $this->connected; }
 
     public function help(?string $command = null): Response { return $this->execute(new Command('HELP', $command === null ? [] : [$command])); }
     public function stats(): Response { return $this->execute(new Command('STATS')); }

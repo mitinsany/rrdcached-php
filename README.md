@@ -1,7 +1,7 @@
 # rrdcached-php
 
 A synchronous TCP/Unix client for RRDCacheD with explicit errors and batches.
-This release targets PHP 8.3–8.6; earlier tagged majors retain older PHP support. Release preparation is in
+This release targets PHP 8.4–8.6; earlier tagged majors retain older PHP support. Release preparation is in
 progress; compatibility claims for a release are backed by its own CI results.
 
 ```php
@@ -49,6 +49,8 @@ FETCH and FETCHBIN accept `ConsolidationFunction` enum values (preferred) or val
 legacy strings. Protocol argument arrays, samples, options and source filters
 must be lists, not associative arrays. Command/Response/BatchResult value fields
 are publicly readable and readonly; their existing getters remain available.
+`$client->connected` is computed from the transport and cannot be assigned.
+`$batch->commands` is readable; add commands through the Batch methods.
 
 UPDATE takes complete samples with absolute integer timestamps; `N` is not sent
 to the daemon. Sample values are numeric or `U`. CREATE options are separate

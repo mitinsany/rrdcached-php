@@ -4,6 +4,24 @@ Versions are derived from immutable Git tags. The PHP requirement is recorded in
 the `composer.json` belonging to each tag; no explicit Composer `version` field
 is used.
 
+## 13.0.0 — prepared, not published
+
+### Changed
+
+Use PHP 8.4 property hooks for Client::$connected, computed from the transport without duplicate state. Expose Batch::$commands with public read/private write visibility so only validated batch methods can change the queue.
+
+### Breaking changes
+
+Minimum PHP: >=8.3 → >=8.4. Minimum PHP is 8.4. connected is a virtual get-only property; batch command arrays cannot be assigned, appended to or otherwise modified externally. Existing isConnected()/getCommands() methods remain valid.
+
+### Migration
+
+Read $client->connected or $batch->commands directly if convenient; continue using connect/close and Batch::add/of/fromCommands for mutations. Existing getters are not deprecated merely to use the new Deprecated attribute. Older PHP installations can retain v12.0.0.
+
+### Validation
+
+Unit tests passed on PHP 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+
 ## 12.0.0 — prepared, not published
 
 ### Changed
