@@ -6,6 +6,11 @@ is used.
 
 ## [2.0.0] - 2026-12-08
 
+### Review fixes
+
+- Snapshot command arguments and enforce standalone CREATE -O before all option operands, including raw batches.
+- Accept named IPv6 scopes; handle the daemon recursive-create hint without desynchronizing following responses.
+
 ### Changed
 
 Use PHP 5.5 finally blocks for connection cleanup without catch/rethrow duplication. The cleanup preserves the original I/O or protocol exception.

@@ -16,7 +16,7 @@ class StreamTransport implements TransportInterface
     public function __construct($endpoint = 'unix:///var/run/rrdcached.sock', $timeout = 5.0)
     {
         $tcp = is_string($endpoint)
-            && preg_match('~\Atcp://(?:\[[0-9a-fA-F:.%]+\]|[^:/\s]+):([0-9]{1,5})\z~', $endpoint, $match)
+            && preg_match('~\Atcp://(?:\[[0-9a-fA-F:.]+(?:%[a-zA-Z0-9_.-]+)?\]|[^:/\s]+):([0-9]{1,5})\z~', $endpoint, $match)
             && (int) $match[1] > 0 && (int) $match[1] <= 65535;
         $unix = is_string($endpoint) && strpos($endpoint, 'unix:///') === 0 && strlen($endpoint) > 8;
         if ((!$tcp && !$unix) || strpbrk($endpoint, "\r\n\0") !== false) {

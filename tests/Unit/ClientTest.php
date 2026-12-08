@@ -116,5 +116,17 @@ class ClientTest extends TestCase
         $client->connect();
         $this->assertThrows('RrdCached\\Exception\\ProtocolException', function () use ($client) { $client->stats(); });
         $this->assertFalse($client->isConnected());
+        if (class_exists('Error')) {
+            $transport = new ScriptedTransport([]);
+            $transport->errorOnWrite = true;
+            $client = new Client($transport);
+            $client->connect();
+            $this->assertThrows('Error', function () use ($client) { $client->stats(); });
+            $this->assertFalse($client->isConnected());
+            $this->assertSame(['ST'], $transport->writes);
+            $transport->errorOnWrite = false;
+            $this->assertThrows('RrdCached\\Exception\\TransportException', function () use ($client) { $client->stats(); });
+            $this->assertSame(['ST'], $transport->writes);
+        }
     }
 }
