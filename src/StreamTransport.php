@@ -80,7 +80,7 @@ class StreamTransport implements TransportInterface
             if ($newline !== false) {
                 if ($newline >= 1048576) { $this->fail('Response line exceeds 1 MiB'); }
                 $line = substr($this->buffer, 0, $newline + 1);
-                $this->buffer = substr($this->buffer, $newline + 1);
+                $this->buffer = (string) substr($this->buffer, $newline + 1);
                 return $line;
             }
             if (strlen($this->buffer) >= 1048576) { $this->fail('Response line exceeds 1 MiB'); }
@@ -97,8 +97,8 @@ class StreamTransport implements TransportInterface
         while (strlen($this->buffer) < $length) {
             $this->buffer .= $this->readChunk(min(8192, $length - strlen($this->buffer)));
         }
-        $bytes = substr($this->buffer, 0, $length);
-        $this->buffer = substr($this->buffer, $length);
+        $bytes = (string) substr($this->buffer, 0, $length);
+        $this->buffer = (string) substr($this->buffer, $length);
         return $bytes;
     }
 
