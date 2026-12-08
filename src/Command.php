@@ -12,11 +12,12 @@ class Command
         'PENDING', 'FORGET', 'QUEUE', 'FETCH', 'FETCHBIN', 'INFO', 'FIRST', 'LAST', 'QUIT', 'BATCH'];
     /** @internal */
     private const BATCH_COMMANDS = ['CREATE', 'UPDATE', 'FLUSH', 'FORGET'];
-    private string $name;
-    private array $arguments;
+    public readonly string $name;
+    public readonly array $arguments;
 
     public function __construct(string $name, array $arguments = [])
     {
+        self::requireList($arguments, 'Command arguments');
         if (!in_array(strtoupper($name), self::NAMES, true)) {
             throw new \InvalidArgumentException('Unsupported command name');
         }
@@ -27,7 +28,7 @@ class Command
             }
         }
         $this->name = strtoupper($name);
-        $this->arguments = array_values($arguments);
+        $this->arguments = $arguments;
     }
 
     public function getName(): string
@@ -37,6 +38,7 @@ class Command
 
     public static function update(string $filename, array $samples): self
     {
+        self::requireList($samples, 'Update samples');
         if (!$samples) { throw new \InvalidArgumentException('At least one update sample is required'); }
         $value = '(?:U|[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)';
         foreach ($samples as $sample) {
@@ -44,30 +46,38 @@ class Command
                 throw new \InvalidArgumentException('Expected absolute-timestamp:value[:value] samples');
             }
         }
-        return new self('UPDATE', array_merge([$filename], array_values($samples)));
+        return new self('UPDATE', array_merge([$filename], $samples));
     }
 
     /** Creation is deliberately non-overwriting. */
     public static function create(string $filename, array $options): self
     {
+        self::requireList($options, 'Create options');
         if (!$options) { throw new \InvalidArgumentException('CREATE options are required'); }
         if (!in_array('-O', $options, true)) { array_unshift($options, '-O'); }
-        return new self('CREATE', array_merge([$filename], array_values($options)));
+        return new self('CREATE', array_merge([$filename], $options));
     }
 
-    public static function fetch(string $filename, string $consolidation = 'AVERAGE', ?int $start = null,
+    public static function fetch(string $filename, ConsolidationFunction|string $consolidation = ConsolidationFunction::AVERAGE, ?int $start = null,
         ?int $end = null, array $dataSources = [], bool $binary = false): self
     {
-        $functions = ['AVERAGE', 'MIN', 'MAX', 'LAST', 'HWPREDICT', 'MHWPREDICT',
-            'SEASONAL', 'DEVSEASONAL', 'DEVPREDICT', 'FAILURES'];
-        if (!in_array($consolidation, $functions, true)) { throw new \InvalidArgumentException('Invalid consolidation function'); }
+        self::requireList($dataSources, 'Data source filters');
+        if (is_string($consolidation)) {
+            $consolidation = ConsolidationFunction::tryFrom($consolidation)
+                ?? throw new \InvalidArgumentException('Invalid consolidation function');
+        }
         if (($start === null && ($end !== null || $dataSources)) || ($end === null && $dataSources)) {
             throw new \InvalidArgumentException('FETCH requires start/end before data source filters');
         }
-        $arguments = [$filename, $consolidation];
+        $arguments = [$filename, $consolidation->value];
         if ($start !== null) { $arguments[] = $start; }
         if ($end !== null) { $arguments[] = $end; }
-        return new self($binary ? 'FETCHBIN' : 'FETCH', array_merge($arguments, array_values($dataSources)));
+        return new self($binary ? 'FETCHBIN' : 'FETCH', array_merge($arguments, $dataSources));
+    }
+
+    private static function requireList(array $values, string $label): void
+    {
+        if (!array_is_list($values)) { throw new \InvalidArgumentException($label.' must be a list'); }
     }
 
     public function toWire(): string

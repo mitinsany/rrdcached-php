@@ -14,11 +14,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+        php: ['8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
         lowest: [false]
         include:
-          - php: '8.0'
-            composer: 'v2'
           - php: '8.1'
             composer: 'v2'
           - php: '8.2'
@@ -31,7 +29,7 @@ jobs:
             composer: 'v2'
           - php: '8.6'
             composer: 'v2'
-          - php: '8.0'
+          - php: '8.1'
             lowest: true
           - php: '8.6'
             lowest: true
@@ -70,9 +68,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.0', '8.6']
+        php: ['8.1', '8.6']
         include:
-          - php: '8.0'
+          - php: '8.1'
             composer: 'v2'
           - php: '8.6'
             composer: 'v2'

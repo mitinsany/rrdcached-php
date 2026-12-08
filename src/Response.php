@@ -7,10 +7,10 @@ namespace RrdCached;
 class Response
 {
     public function __construct(
-        private int $code,
-        private string $message,
-        private array $lines = [],
-        private array $dataSets = []
+        public readonly int $code,
+        public readonly string $message,
+        public readonly array $lines = [],
+        public readonly array $dataSets = []
     ) {}
 
     public function getCode(): int { return $this->code; }

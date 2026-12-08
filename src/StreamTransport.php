@@ -9,8 +9,8 @@ use RrdCached\Exception\TransportException;
 /** Blocking TCP/Unix stream with bounded reads and complete writes. */
 class StreamTransport implements TransportInterface
 {
-    private string $endpoint;
-    private float $timeout;
+    private readonly string $endpoint;
+    private readonly float $timeout;
     /** @var resource|null */
     private mixed $stream = null;
     private string $buffer = '';
@@ -176,7 +176,7 @@ class StreamTransport implements TransportInterface
         if (!@stream_set_timeout($this->stream, $seconds, $microseconds)) { $this->fail('Cannot configure operation timeout'); }
     }
 
-    private function fail(string $message): void
+    private function fail(string $message): never
     {
         $this->close();
         throw new TransportException($message.' ('.$this->endpoint.')');

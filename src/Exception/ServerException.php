@@ -9,7 +9,7 @@ use RrdCached\Response;
 
 class ServerException extends \RrdCached\RrdCachedException
 {
-    public function __construct(private Command $command, private Response $response)
+    public function __construct(private readonly Command $command, private readonly Response $response)
     {
         parent::__construct($command->getName().': '.$response->getMessage(), $response->getCode());
     }

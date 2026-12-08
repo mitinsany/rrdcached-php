@@ -10,9 +10,9 @@ use RrdCached\Exception\ServerException;
 /** Synchronous operations. Server errors never create or retry files implicitly. */
 class Client
 {
-    private ResponseReader $reader;
+    private readonly ResponseReader $reader;
 
-    public function __construct(private TransportInterface $transport)
+    public function __construct(private readonly TransportInterface $transport)
     {
         $this->reader = new ResponseReader();
     }
@@ -61,12 +61,12 @@ class Client
         return $this->execute($update);
     }
 
-    public function fetch(string $filename, string $consolidation = 'AVERAGE', ?int $start = null, ?int $end = null, array $dataSources = []): Response
+    public function fetch(string $filename, ConsolidationFunction|string $consolidation = ConsolidationFunction::AVERAGE, ?int $start = null, ?int $end = null, array $dataSources = []): Response
     {
         return $this->execute(Command::fetch($filename, $consolidation, $start, $end, $dataSources));
     }
 
-    public function fetchBin(string $filename, string $consolidation = 'AVERAGE', ?int $start = null,
+    public function fetchBin(string $filename, ConsolidationFunction|string $consolidation = ConsolidationFunction::AVERAGE, ?int $start = null,
         ?int $end = null, array $dataSources = []): Response
     {
         return $this->execute(Command::fetch($filename, $consolidation, $start, $end, $dataSources, true));
@@ -86,7 +86,7 @@ class Client
                 $this->transport->writeAll($command->toWire());
             }
             $this->transport->writeAll(".\n");
-            $response = $this->reader->read([$this->transport, 'readLine']);
+            $response = $this->reader->read($this->transport->readLine(...));
             if (!$response->isSuccess()) { throw new ServerException(new Command('BATCH'), $response); }
             $errors = [];
             foreach ($response->getLines() as $line) {
@@ -124,8 +124,8 @@ class Client
         try {
             $this->transport->writeAll($command->toWire());
             $response = match ($command->getName()) {
-                'FETCHBIN' => $this->reader->readBinary([$this->transport, 'readLine'], [$this->transport, 'readBytes']),
-                default => $this->reader->read([$this->transport, 'readLine']),
+                'FETCHBIN' => $this->reader->readBinary($this->transport->readLine(...), $this->transport->readBytes(...)),
+                default => $this->reader->read($this->transport->readLine(...)),
             };
             $complete = true;
         } finally {

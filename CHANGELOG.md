@@ -4,6 +4,24 @@ Versions are derived from immutable Git tags. The PHP requirement is recorded in
 the `composer.json` belonging to each tag; no explicit Composer `version` field
 is used.
 
+## 10.0.0 — prepared, not published
+
+### Changed
+
+Add backed ConsolidationFunction enums (with validated legacy string support), public readonly response/command/batch-result fields, readonly client dependencies and first-class method callables. Use array_is_list() to reject ambiguous associative protocol argument arrays. A never return type marks the transport failure path.
+
+### Breaking changes
+
+Minimum PHP: >=8.0 → >=8.1. Minimum PHP is 8.1. Ordered command arguments, UPDATE samples, CREATE options and source filters must be lists; associative arrays are rejected. Value fields can be read directly but cannot be reassigned or modified in place.
+
+### Migration
+
+Prefer ConsolidationFunction::AVERAGE in fetch/fetchBin; existing valid strings still work. Convert intentional maps using array_values() explicitly. Read response fields directly or keep the existing getters; copy arrays before changing them. Older PHP installations can retain v9.0.0.
+
+### Validation
+
+Unit tests passed on PHP 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+
 ## 9.0.0 — prepared, not published
 
 ### Changed
