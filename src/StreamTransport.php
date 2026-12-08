@@ -63,12 +63,17 @@ class StreamTransport implements TransportInterface
         if (!is_string($bytes)) { throw new \InvalidArgumentException('Expected string bytes'); }
         $length = strlen($bytes);
         $offset = 0;
-        while ($offset < $length) {
-            $written = @fwrite($this->stream, substr($bytes, $offset));
-            $meta = stream_get_meta_data($this->stream);
-            if (!empty($meta['timed_out'])) { $this->fail('Write timed out'); }
-            if ($written === false || $written === 0) { $this->fail('Write failed or made no progress'); }
-            $offset += $written;
+        try {
+            while ($offset < $length) {
+                $written = @fwrite($this->stream, substr($bytes, $offset));
+                $meta = stream_get_meta_data($this->stream);
+                if (!empty($meta['timed_out'])) { $this->fail('Write timed out'); }
+                if ($written === false || $written === 0) { $this->fail('Write failed or made no progress'); }
+                $offset += $written;
+            }
+        } catch (\Exception $e) {
+            $this->close();
+            throw $e;
         }
     }
 
@@ -104,11 +109,16 @@ class StreamTransport implements TransportInterface
 
     private function readChunk($length)
     {
-        $chunk = @fread($this->stream, $length);
-        $meta = stream_get_meta_data($this->stream);
-        if (!empty($meta['timed_out'])) { $this->fail('Read timed out'); }
-        if ($chunk === false || $chunk === '') { $this->fail('Unexpected EOF or failed read'); }
-        return $chunk;
+        try {
+            $chunk = @fread($this->stream, $length);
+            $meta = stream_get_meta_data($this->stream);
+            if (!empty($meta['timed_out'])) { $this->fail('Read timed out'); }
+            if ($chunk === false || $chunk === '') { $this->fail('Unexpected EOF or failed read'); }
+            return $chunk;
+        } catch (\Exception $e) {
+            $this->close();
+            throw $e;
+        }
     }
 
     private function requireConnection()

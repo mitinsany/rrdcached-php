@@ -6,11 +6,11 @@ Local checks on 2026-12-08, Linux containers:
 
 | PHP minors | Unit runner | Result per runtime |
 | --- | --- | --- |
-| 5.4, 5.5, 5.6 | PHPUnit 4.8.36 PHAR | 28 tests, 170 assertions, passed |
-| 7.0, 7.1, 7.2 | PHPUnit 6.5.14 PHAR | 28 tests, 170 assertions, passed |
-| 7.3, 7.4 | PHPUnit 8 PHAR | 28 tests, 170 assertions, passed |
-| 8.0, 8.1, 8.2 | PHPUnit 9 PHAR | 28 tests, 170 assertions, passed |
-| 8.3, 8.4, 8.5, 8.6 | PHPUnit 12.5.48 PHAR | 28 tests, 170 assertions, passed |
+| 5.4, 5.5, 5.6 | PHPUnit 4.8.36 PHAR | 29 tests, 176 assertions, passed |
+| 7.0, 7.1, 7.2 | PHPUnit 6.5.14 PHAR | 29 tests, 176 assertions, passed |
+| 7.3, 7.4 | PHPUnit 8 PHAR | 29 tests, 176 assertions, passed |
+| 8.0, 8.1, 8.2 | PHPUnit 9 PHAR | 29 tests, 176 assertions, passed |
+| 8.3, 8.4, 8.5, 8.6 | PHPUnit 12.5.48 PHAR | 29 tests, 176 assertions, passed |
 
 Composer-installed tests also passed on PHP 5.4 with PHPUnit 4.8.36 (highest
 and lowest resolved dependencies), and PHP 8.6 with PHPUnit 13.5.2 and 13.0.0

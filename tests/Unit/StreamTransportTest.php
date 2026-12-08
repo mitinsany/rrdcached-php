@@ -135,4 +135,22 @@ class StreamTransportTest extends TestCase
         }
         stream_wrapper_unregister('rrdtest');
     }
+
+    public function testUnexpectedWriteExceptionClosesConnection()
+    {
+        require_once dirname(__DIR__).'/Support/PartialStream.php';
+        stream_wrapper_register('rrdthrow', 'RrdCached\\Tests\\PartialStream');
+        PartialStream::$throw = true;
+        foreach (['writeAll', 'readLine'] as $operation) {
+            $transport = new StreamTransport('tcp://localhost:1234');
+            $property = new \ReflectionProperty('RrdCached\\StreamTransport', 'stream');
+            if (PHP_VERSION_ID < 80100) { $property->setAccessible(true); }
+            $property->setValue($transport, fopen('rrdthrow://test', 'r+'));
+            $e = $this->assertThrows('RuntimeException', function () use ($transport, $operation) { $transport->$operation('x'); });
+            $this->assertSame('I/O callback failed', $e->getMessage());
+            $this->assertFalse($transport->isConnected());
+        }
+        PartialStream::$throw = false;
+        stream_wrapper_unregister('rrdthrow');
+    }
 }

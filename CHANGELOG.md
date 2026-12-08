@@ -4,7 +4,7 @@ Versions are derived from immutable Git tags. The PHP requirement is recorded in
 the `composer.json` belonging to each tag; no explicit Composer `version` field
 is used.
 
-## Unreleased
+## 1.0.0 — prepared, not published
 
 ### Added
 
@@ -28,6 +28,8 @@ is used.
   retains commands in client-global state.
 - Negative statuses are checked consistently and PENDING retains its data.
 - Empty stream slices are normalized across PHP 5.4 and current PHP.
+- Unexpected exceptions from stream callbacks close the transport and preserve
+  the original exception, without leaving a partially written connection usable.
 
 ### Breaking changes and migration
 
@@ -59,7 +61,7 @@ See [README migration examples](README.md#migration-from-the-original-client).
 
 ### Validation
 
-- Unit suite: 28 tests / 170 assertions on every PHP minor from 5.4 through 8.6.
+- Unit suite: 29 tests / 176 assertions on every PHP minor from 5.4 through 8.6.
 - Real rrdcached: 3 tests / 22 assertions per endpoint, TCP and Unix on PHP 5.4
   and 8.6. Hosted CI results are recorded separately when available.
 
