@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace RrdCached;
 
-class Response
+final readonly class Response
 {
     public function __construct(
-        public readonly int $code,
-        public readonly string $message,
-        public readonly array $lines = [],
-        public readonly array $dataSets = []
+        public int $code,
+        public string $message,
+        public array $lines = [],
+        public array $dataSets = []
     ) {}
 
     public function getCode(): int { return $this->code; }

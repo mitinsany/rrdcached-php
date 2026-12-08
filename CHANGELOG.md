@@ -4,6 +4,24 @@ Versions are derived from immutable Git tags. The PHP requirement is recorded in
 the `composer.json` belonging to each tag; no explicit Composer `version` field
 is used.
 
+## 11.0.0 — prepared, not published
+
+### Changed
+
+Use PHP 8.2 final readonly classes for Command, Response and BatchResult, enforcing the whole value-object model and rejecting accidental dynamic state. Mutable Client, StreamTransport and Batch remain ordinary classes.
+
+### Breaking changes
+
+Minimum PHP: >=8.1 → >=8.2. Minimum PHP is 8.2. The three value-object classes are final and cannot be extended; adding dynamic properties fails rather than creating undocumented state. Existing value getters and factories remain available.
+
+### Migration
+
+Use composition around value objects instead of subclassing. Store application-specific metadata separately rather than attaching dynamic properties. Older PHP installations can retain v10.0.0.
+
+### Validation
+
+Unit tests passed on PHP 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+
 ## 10.0.0 — prepared, not published
 
 ### Changed

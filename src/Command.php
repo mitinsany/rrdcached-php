@@ -5,15 +5,15 @@ declare(strict_types=1);
 namespace RrdCached;
 
 /** A validated protocol command, independent of a connection. */
-class Command
+final readonly class Command
 {
     /** @internal */
     private const NAMES = ['HELP', 'STATS', 'CREATE', 'UPDATE', 'FLUSH', 'FLUSHALL',
         'PENDING', 'FORGET', 'QUEUE', 'FETCH', 'FETCHBIN', 'INFO', 'FIRST', 'LAST', 'QUIT', 'BATCH'];
     /** @internal */
     private const BATCH_COMMANDS = ['CREATE', 'UPDATE', 'FLUSH', 'FORGET'];
-    public readonly string $name;
-    public readonly array $arguments;
+    public string $name;
+    public array $arguments;
 
     public function __construct(string $name, array $arguments = [])
     {

@@ -44,4 +44,11 @@ class ModernValueTest extends TestCase
             function () { Command::fetch('x', 'AVERAGE', 1, 2, ['source' => 'value']); },
         ] as $operation) { $this->assertThrows('InvalidArgumentException', $operation); }
     }
+
+    public function testValueObjectsRejectUnexpectedDynamicState(): void
+    {
+        foreach ([new Response(0, 'ok'), new Command('STATS'), new BatchResult([])] as $value) {
+            $this->assertThrows('Error', function () use ($value) { $value->unexpected = 'extra state'; });
+        }
+    }
 }
