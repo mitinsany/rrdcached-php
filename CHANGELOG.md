@@ -6,6 +6,12 @@ is used.
 
 ## [11.0.0] - 2026-12-08
 
+### Review fixes
+
+- Snapshot command arguments and enforce standalone CREATE -O before all option operands, including raw batches.
+- Accept named IPv6 scopes; handle the daemon recursive-create hint without desynchronizing following responses.
+- Bound the complete FETCHBIN wire response, including metadata, descriptors, values and terminators, to 64 MiB.
+
 ### Changed
 
 Use PHP 8.2 final readonly classes for Command, Response and BatchResult, enforcing the whole value-object model and rejecting accidental dynamic state. Mutable Client, StreamTransport and Batch remain ordinary classes.
