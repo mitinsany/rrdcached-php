@@ -6,6 +6,12 @@ is used.
 
 ## [10.0.0] - 2026-12-08
 
+### Review fixes
+
+- Snapshot command arguments and enforce standalone CREATE -O before all option operands, including raw batches.
+- Accept named IPv6 scopes; handle the daemon recursive-create hint without desynchronizing following responses.
+- Bound the complete FETCHBIN wire response, including metadata, descriptors, values and terminators, to 64 MiB.
+
 ### Changed
 
 Add backed ConsolidationFunction enums (with validated legacy string support), public readonly response/command/batch-result fields, readonly client dependencies and first-class method callables. Use array_is_list() to reject ambiguous associative protocol argument arrays. A never return type marks the transport failure path.
