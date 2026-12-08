@@ -11,6 +11,11 @@ class Batch
 
     public static function of(Command ...$commands): self
     {
+        return self::fromCommands($commands);
+    }
+
+    public static function fromCommands(iterable $commands): self
+    {
         $batch = new self();
         foreach ($commands as $command) { $batch->add($command); }
         return $batch;

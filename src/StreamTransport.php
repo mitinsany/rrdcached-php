@@ -32,7 +32,7 @@ class StreamTransport implements TransportInterface
         $this->timeout = $timeout;
     }
 
-    public function connect()
+    public function connect(): void
     {
         if ($this->isConnected()) { return; }
         $stream = @stream_socket_client($this->endpoint, $errno, $error, $this->timeout, STREAM_CLIENT_CONNECT);
@@ -48,7 +48,7 @@ class StreamTransport implements TransportInterface
         }
     }
 
-    public function close()
+    public function close(): void
     {
         if (is_resource($this->stream)) { fclose($this->stream); }
         $this->stream = null;
@@ -59,7 +59,7 @@ class StreamTransport implements TransportInterface
 
     public function isConnected(): bool { return is_resource($this->stream); }
 
-    public function writeAll(string $bytes)
+    public function writeAll(string $bytes): void
     {
         $this->requireConnection();
         if (!is_string($bytes)) { throw new \InvalidArgumentException('Expected string bytes'); }
@@ -125,12 +125,12 @@ class StreamTransport implements TransportInterface
         }
     }
 
-    private function requireConnection()
+    private function requireConnection(): void
     {
         if (!$this->isConnected()) { throw new TransportException('Transport is not connected'); }
     }
 
-    private function fail(string $message)
+    private function fail(string $message): void
     {
         $this->close();
         throw new TransportException($message.' ('.$this->endpoint.')');

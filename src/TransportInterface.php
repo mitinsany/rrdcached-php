@@ -6,10 +6,10 @@ namespace RrdCached;
 
 interface TransportInterface
 {
-    public function connect();
-    public function close();
+    public function connect(): void;
+    public function close(): void;
     public function isConnected(): bool;
-    public function writeAll(string $bytes);
+    public function writeAll(string $bytes): void;
     public function readLine(): string;
     public function readBytes(int $length): string;
 }

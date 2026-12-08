@@ -14,10 +14,10 @@ class ScriptedTransport implements TransportInterface
     private $connected = false;
 
     public function __construct(array $lines) { $this->lines = $lines; }
-    public function connect() { $this->connected = true; }
-    public function close() { $this->connected = false; }
+    public function connect(): void { $this->connected = true; }
+    public function close(): void { $this->connected = false; }
     public function isConnected(): bool { return $this->connected; }
-    public function writeAll(string $bytes)
+    public function writeAll(string $bytes): void
     {
         if (!$this->connected) { throw new TransportException('Not connected'); }
         $this->writes[] = $bytes;

@@ -8,10 +8,10 @@ namespace RrdCached;
 class Command
 {
     /** @internal */
-    const NAMES = ['HELP', 'STATS', 'CREATE', 'UPDATE', 'FLUSH', 'FLUSHALL',
+    private const NAMES = ['HELP', 'STATS', 'CREATE', 'UPDATE', 'FLUSH', 'FLUSHALL',
         'PENDING', 'FORGET', 'QUEUE', 'FETCH', 'INFO', 'FIRST', 'LAST', 'QUIT', 'BATCH'];
     /** @internal */
-    const BATCH_COMMANDS = ['CREATE', 'UPDATE', 'FLUSH', 'FORGET'];
+    private const BATCH_COMMANDS = ['CREATE', 'UPDATE', 'FLUSH', 'FORGET'];
     private $name;
     private $arguments;
 

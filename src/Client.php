@@ -24,11 +24,11 @@ class Client
         return new self(new StreamTransport($endpoint, $timeout));
     }
 
-    public function connect() { $this->transport->connect(); }
-    public function close() { $this->transport->close(); }
+    public function connect(): void { $this->transport->connect(); }
+    public function close(): void { $this->transport->close(); }
     public function isConnected(): bool { return $this->transport->isConnected(); }
 
-    public function help($command = null): Response { return $this->execute(new Command('HELP', $command === null ? [] : [$command])); }
+    public function help(?string $command = null): Response { return $this->execute(new Command('HELP', $command === null ? [] : [$command])); }
     public function stats(): Response { return $this->execute(new Command('STATS')); }
     public function queue(): Response { return $this->execute(new Command('QUEUE')); }
     public function flushAll(): Response { return $this->execute(new Command('FLUSHALL')); }
@@ -63,7 +63,7 @@ class Client
         return $this->execute($update);
     }
 
-    public function fetch(string $filename, string $consolidation = 'AVERAGE', $start = null, $end = null, array $dataSources = []): Response
+    public function fetch(string $filename, string $consolidation = 'AVERAGE', ?int $start = null, ?int $end = null, array $dataSources = []): Response
     {
         $functions = ['AVERAGE', 'MIN', 'MAX', 'LAST', 'HWPREDICT', 'MHWPREDICT',
             'SEASONAL', 'DEVSEASONAL', 'DEVPREDICT', 'FAILURES'];
@@ -113,7 +113,7 @@ class Client
         }
     }
 
-    public function quit()
+    public function quit(): void
     {
         try {
             $this->transport->writeAll("QUIT\n");

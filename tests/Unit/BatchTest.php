@@ -103,4 +103,31 @@ class BatchTest extends TestCase
             Batch::of(new Command('FLUSH', ['x']), new Command('STATS'));
         });
     }
+
+    public function testIterableBatchIsFullyValidatedBeforeNetworkIo()
+    {
+        $transport = new ScriptedTransport([]);
+        $client = new Client($transport);
+        $client->connect();
+        $generator = function () {
+            yield Command::update('x', ['1700000000:1']);
+            throw new \RuntimeException('iteration failed');
+        };
+        $e = $this->assertThrows('RuntimeException', function () use ($client, $generator) {
+            $client->executeBatch(Batch::fromCommands($generator()));
+        });
+        $this->assertSame('iteration failed', $e->getMessage());
+        $this->assertSame([], $transport->writes);
+        $this->assertTrue($client->isConnected());
+    }
+
+    public function testIterableBatchPreservesOrder()
+    {
+        $transport = new ScriptedTransport(["0 go\n", "0 done\n"]);
+        $client = new Client($transport);
+        $client->connect();
+        $commands = new \ArrayIterator([new Command('FLUSH', ['x']), new Command('FORGET', ['x'])]);
+        $this->assertTrue($client->executeBatch(Batch::fromCommands($commands))->isSuccess());
+        $this->assertSame(["BATCH\n", "FLUSH x\n", "FORGET x\n", ".\n"], $transport->writes);
+    }
 }
