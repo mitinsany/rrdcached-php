@@ -9,8 +9,8 @@ use RrdCached\Response;
 
 class ServerException extends \RrdCached\RrdCachedException
 {
-    private $command;
-    private $response;
+    private Command $command;
+    private Response $response;
 
     public function __construct(Command $command, Response $response)
     {

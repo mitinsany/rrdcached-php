@@ -4,6 +4,24 @@ Versions are derived from immutable Git tags. The PHP requirement is recorded in
 the `composer.json` belonging to each tag; no explicit Composer `version` field
 is used.
 
+## 8.0.0 — prepared, not published
+
+### Changed
+
+Adopt PHP 7.4 typed properties for transport state/deadlines, client dependencies, commands, responses, batch collections and server-exception context. Keep the stream resource documented with PHPDoc, since PHP has no resource property type. Remove redundant scalar guards now enforced by native parameter types.
+
+### Breaking changes
+
+Minimum PHP: >=7.3 → >=7.4. Minimum PHP is 7.4. Mutable stream/connection state is initialized explicitly; no public operation signatures change in this stage.
+
+### Migration
+
+Existing operation calls remain valid. Reconnect and idempotent close behavior are unchanged and regression-tested. Older PHP installations can retain v7.0.0.
+
+### Validation
+
+Unit tests passed on PHP 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+
 ## 7.0.0 — prepared, not published
 
 ### Changed

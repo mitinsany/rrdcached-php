@@ -12,12 +12,12 @@ class Command
         'PENDING', 'FORGET', 'QUEUE', 'FETCH', 'FETCHBIN', 'INFO', 'FIRST', 'LAST', 'QUIT', 'BATCH'];
     /** @internal */
     private const BATCH_COMMANDS = ['CREATE', 'UPDATE', 'FLUSH', 'FORGET'];
-    private $name;
-    private $arguments;
+    private string $name;
+    private array $arguments;
 
     public function __construct(string $name, array $arguments = [])
     {
-        if (!is_string($name) || !in_array(strtoupper($name), self::NAMES, true)) {
+        if (!in_array(strtoupper($name), self::NAMES, true)) {
             throw new \InvalidArgumentException('Unsupported command name');
         }
         foreach ($arguments as $argument) {

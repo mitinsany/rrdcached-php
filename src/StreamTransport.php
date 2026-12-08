@@ -9,24 +9,23 @@ use RrdCached\Exception\TransportException;
 /** Blocking TCP/Unix stream with bounded reads and complete writes. */
 class StreamTransport implements TransportInterface
 {
-    private $endpoint;
-    private $timeout;
+    private string $endpoint;
+    private float $timeout;
     /** @var resource|null */
     private $stream;
-    private $buffer = '';
-    private $deadline;
-    private $operationDepth = 0;
+    private string $buffer = '';
+    private ?float $deadline = null;
+    private int $operationDepth = 0;
 
     public function __construct(string $endpoint = 'unix:///var/run/rrdcached.sock', float $timeout = 5.0)
     {
-        $tcp = is_string($endpoint)
-            && preg_match('~\Atcp://(?:\[[0-9a-fA-F:.%]+\]|[^:/\s]+):([0-9]{1,5})\z~', $endpoint, $match)
+        $tcp = preg_match('~\Atcp://(?:\[[0-9a-fA-F:.%]+\]|[^:/\s]+):([0-9]{1,5})\z~', $endpoint, $match)
             && (int) $match[1] > 0 && (int) $match[1] <= 65535;
-        $unix = is_string($endpoint) && strpos($endpoint, 'unix:///') === 0 && strlen($endpoint) > 8;
+        $unix = strpos($endpoint, 'unix:///') === 0 && strlen($endpoint) > 8;
         if ((!$tcp && !$unix) || strpbrk($endpoint, "\r\n\0") !== false) {
             throw new \InvalidArgumentException('Expected tcp://host:port or unix:///absolute/path');
         }
-        if ((!is_int($timeout) && !is_float($timeout)) || !is_finite($timeout)
+        if (!is_finite($timeout)
             || $timeout <= 0 || $timeout > 2147483647) {
             throw new \InvalidArgumentException('Timeout must be finite, positive and at most 2147483647 seconds');
         }
@@ -79,7 +78,6 @@ class StreamTransport implements TransportInterface
     public function writeAll(string $bytes): void
     {
         $this->requireConnection();
-        if (!is_string($bytes)) { throw new \InvalidArgumentException('Expected string bytes'); }
         $length = strlen($bytes);
         $offset = 0;
         $this->beginOperation();
@@ -127,7 +125,7 @@ class StreamTransport implements TransportInterface
     public function readBytes(int $length): string
     {
         $this->requireConnection();
-        if (!is_int($length) || $length < 0 || $length > 67108864) {
+        if ($length < 0 || $length > 67108864) {
             throw new \InvalidArgumentException('Byte length must be an integer from 0 to 64 MiB');
         }
         $this->beginOperation();

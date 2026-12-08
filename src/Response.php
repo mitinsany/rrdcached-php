@@ -6,10 +6,10 @@ namespace RrdCached;
 
 class Response
 {
-    private $code;
-    private $message;
-    private $lines;
-    private $dataSets;
+    private int $code;
+    private string $message;
+    private array $lines;
+    private array $dataSets;
 
     public function __construct(int $code, string $message, array $lines = [], array $dataSets = [])
     {

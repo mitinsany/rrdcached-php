@@ -10,8 +10,8 @@ use RrdCached\Exception\ServerException;
 /** Synchronous operations. Server errors never create or retry files implicitly. */
 class Client
 {
-    private $transport;
-    private $reader;
+    private TransportInterface $transport;
+    private ResponseReader $reader;
 
     public function __construct(TransportInterface $transport)
     {
@@ -40,7 +40,7 @@ class Client
 
     public function first(string $filename, int $rraIndex = 0): Response
     {
-        if (!is_int($rraIndex) || $rraIndex < 0) { throw new \InvalidArgumentException('RRA index must be a nonnegative integer'); }
+        if ($rraIndex < 0) { throw new \InvalidArgumentException('RRA index must be a nonnegative integer'); }
         return $this->execute(new Command('FIRST', [$filename, $rraIndex]));
     }
 
