@@ -11,7 +11,7 @@ class Command
     public function __construct($name, array $arguments = [])
     {
         $names = ['HELP', 'STATS', 'CREATE', 'UPDATE', 'FLUSH', 'FLUSHALL',
-            'PENDING', 'FORGET', 'QUEUE', 'FETCH', 'INFO', 'FIRST', 'LAST', 'QUIT'];
+            'PENDING', 'FORGET', 'QUEUE', 'FETCH', 'INFO', 'FIRST', 'LAST', 'QUIT', 'BATCH'];
         if (!is_string($name) || !in_array(strtoupper($name), $names, true)) {
             throw new \InvalidArgumentException('Unsupported command name');
         }

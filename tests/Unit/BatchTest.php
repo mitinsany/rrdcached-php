@@ -1,0 +1,90 @@
+<?php
+
+namespace RrdCached\Tests;
+
+use RrdCached\Batch;
+use RrdCached\Client;
+use RrdCached\Command;
+
+require_once dirname(__DIR__).'/Support/ScriptedTransport.php';
+
+class BatchTest extends TestCase
+{
+    private function batch()
+    {
+        $batch = new Batch();
+        $batch->add(Command::update('one.rrd', ['1700000000:1']));
+        $batch->add(new Command('FORGET', ['two.rrd']));
+        return $batch;
+    }
+
+    public function testMixedErrorsKeepOriginalIndexes()
+    {
+        $transport = new ScriptedTransport(["0 go\n", "2 errors\n", "1 missing file\n", "2 permission denied\n"]);
+        $client = new Client($transport);
+        $client->connect();
+        $batch = $this->batch();
+        $result = $client->executeBatch($batch);
+        $this->assertFalse($result->isSuccess());
+        $errors = $result->getErrors();
+        $this->assertSame([1, 2], array_keys($errors));
+        $this->assertSame('missing file', $errors[1]['message']);
+        $commands = $batch->getCommands();
+        $this->assertSame($commands[1], $errors[2]['command']);
+        $this->assertSame(["BATCH\n", "UPDATE one.rrd 1700000000:1\n", "FORGET two.rrd\n", ".\n"], $transport->writes);
+    }
+
+    public function testAcknowledgementFailureSendsNoItems()
+    {
+        $transport = new ScriptedTransport(["-1 not permitted\n"]);
+        $client = new Client($transport);
+        $client->connect();
+        $batch = $this->batch();
+        $this->assertThrows('RrdCached\\Exception\\ServerException', function () use ($client, $batch) { $client->executeBatch($batch); });
+        $this->assertSame(["BATCH\n"], $transport->writes);
+    }
+
+    public function testRejectsMalformedDuplicateAndOutOfRangeErrorNumbers()
+    {
+        foreach ([["1 errors\n", "0 bad\n"], ["1 errors\n", "3 bad\n"], ["1 errors\n", "garbage\n"], ["2 errors\n", "1 bad\n", "1 duplicate\n"]] as $response) {
+            $transport = new ScriptedTransport(array_merge(["0 go\n"], $response));
+            $client = new Client($transport);
+            $client->connect();
+            $batch = $this->batch();
+            $this->assertThrows('RrdCached\\Exception\\ProtocolException', function () use ($client, $batch) { $client->executeBatch($batch); });
+            $this->assertFalse($client->isConnected());
+        }
+    }
+
+    public function testBatchCanBeReusedWithoutRetainingClientMode()
+    {
+        $transport = new ScriptedTransport(["0 go\n", "0 done\n", "0 go\n", "0 done\n", "0 next\n"]);
+        $client = new Client($transport);
+        $client->connect();
+        $batch = $this->batch();
+        $this->assertTrue($client->executeBatch($batch)->isSuccess());
+        $this->assertTrue($client->executeBatch($batch)->isSuccess());
+        $this->assertSame('next', $client->stats()->getMessage());
+        $this->assertCount(9, $transport->writes);
+    }
+
+    public function testOrdinaryRequestAfterFailedBatch()
+    {
+        $transport = new ScriptedTransport(["0 go\n", "1 errors\n", "2 file absent\n", "1 stats\n", "QueueLength: 0\n"]);
+        $client = new Client($transport);
+        $client->connect();
+        $this->assertFalse($client->executeBatch($this->batch())->isSuccess());
+        $this->assertSame(['QueueLength: 0'], $client->stats()->getLines());
+    }
+
+    public function testEmptyBatchDoesNotTouchTransportAndReadCommandsAreRejected()
+    {
+        $transport = new ScriptedTransport([]);
+        $client = new Client($transport);
+        $batch = new Batch();
+        $this->assertTrue($client->executeBatch($batch)->isSuccess());
+        $this->assertSame([], $transport->writes);
+        $this->assertThrows('InvalidArgumentException', function () use ($batch) { $batch->add(new Command('STATS')); });
+        $this->assertThrows('InvalidArgumentException', function () use ($batch) { $batch->add(new Command('QUIT')); });
+    }
+}

@@ -78,6 +78,37 @@ class Client
         return $this->execute(new Command('FETCH', array_merge($arguments, array_values($dataSources))));
     }
 
+    public function executeBatch(Batch $batch)
+    {
+        $commands = $batch->getCommands();
+        if (!$commands) { return new BatchResult([]); }
+        $ack = $this->execute(new Command('BATCH'));
+        try {
+            if ($ack->getCode() !== 0) { throw new ProtocolException('Invalid BATCH acknowledgement'); }
+            foreach ($commands as $command) {
+                $this->transport->writeAll($command->toWire());
+            }
+            $this->transport->writeAll(".\n");
+            $response = $this->reader->read([$this->transport, 'readLine']);
+            if (!$response->isSuccess()) { throw new ServerException(new Command('BATCH'), $response); }
+            $errors = [];
+            foreach ($response->getLines() as $line) {
+                if (!preg_match('/\A([1-9][0-9]{0,8}) +(.+)\z/D', $line, $match)) {
+                    throw new ProtocolException('Invalid BATCH error');
+                }
+                $number = (int) $match[1];
+                if ($number > count($commands) || isset($errors[$number])) {
+                    throw new ProtocolException('Invalid or duplicate BATCH command number');
+                }
+                $errors[$number] = ['command' => $commands[$number - 1], 'message' => $match[2]];
+            }
+            return new BatchResult($errors);
+        } catch (\Exception $e) {
+            $this->close();
+            throw $e;
+        }
+    }
+
     public function quit()
     {
         try {
