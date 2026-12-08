@@ -158,4 +158,30 @@ class StreamTransportTest extends TestCase
         PartialStream::$throw = false;
         stream_wrapper_unregister('rrdthrow');
     }
+
+    public function testSlowDripCannotExtendLineDeadline(): void { $this->assertDripDeadline('line'); }
+
+    public function testSlowDripCannotExtendResponseDeadline(): void { $this->assertDripDeadline('response'); }
+
+    private function assertDripDeadline(string $mode): void
+    {
+            $process = proc_open(escapeshellarg(PHP_BINARY).' '.escapeshellarg(dirname(__DIR__).'/Support/drip-peer.php').' '.$mode,
+                [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+            try {
+                $address = trim(fgets($pipes[1]));
+                $transport = new StreamTransport('tcp://'.$address, 0.1);
+                $transport->connect();
+                $client = new \RrdCached\Client($transport);
+                $e = $this->assertThrows('RrdCached\\Exception\\TransportException', function () use ($mode, $transport, $client) {
+                    if ($mode === 'line') { $transport->readLine(); }
+                    else { $client->stats(); }
+                });
+                $this->assertTrue(stripos($e->getMessage(), 'timed out') !== false);
+                $this->assertFalse($transport->isConnected());
+            } finally {
+                proc_terminate($process);
+                foreach ($pipes as $pipe) { fclose($pipe); }
+                proc_close($process);
+            }
+    }
 }

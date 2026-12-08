@@ -1,7 +1,7 @@
 # rrdcached-php
 
 A synchronous TCP/Unix client for RRDCacheD with explicit errors and batches.
-This release targets PHP 7.2–8.6; earlier tagged majors retain older PHP support. Release preparation is in
+This release targets PHP 7.3–8.6; earlier tagged majors retain older PHP support. Release preparation is in
 progress; compatibility claims for a release are backed by its own CI results.
 
 ```php
@@ -35,9 +35,9 @@ Transport and invalid-protocol failures close it; the caller must explicitly
 reconnect. Commands are never replayed automatically.
 
 `connect()`, `close()` and `quit()` perform lifecycle actions without response
-values. Closing is idempotent. QUIT does not wait for a response. Timeouts apply
-to blocking I/O; a total operation deadline is a separately documented future
-modernization. Lines are limited to 1 MiB, responses to 100,000 lines / 64 MiB.
+values. Closing is idempotent. QUIT does not wait for a response. Timeouts bound the complete command or batch using monotonic time; partial
+reads/writes cannot restart the budget. Custom transports implement nested
+`beginOperation()` / `endOperation()` groups, sharing the outer deadline. Lines are limited to 1 MiB, responses to 100,000 lines / 64 MiB.
 
 Methods: `help($command = null)`, `stats()`, `queue()`, `flushAll()`,
 `create($file, array $options)`, `update($file, array $samples)`, `flush($file)`,

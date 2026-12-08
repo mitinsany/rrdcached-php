@@ -14,10 +14,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['7.2', '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+        php: ['7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
         lowest: [false]
         include:
-          - php: '7.2'
+          - php: '7.3'
             lowest: true
           - php: '8.6'
             lowest: true
@@ -56,7 +56,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['7.2', '8.6']
+        php: ['7.3', '8.6']
     name: Daemon / PHP ${{ matrix.php }} / TCP + Unix
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

@@ -22,5 +22,6 @@ class PartialStream
     public function stream_eof() { return false; }
     public function stream_read($length) { throw new \RuntimeException('I/O callback failed'); }
     public function stream_stat() { return []; }
+    public function stream_set_option($option, $arg1, $arg2) { return true; }
     public function stream_close() {}
 }

@@ -17,6 +17,8 @@ class ScriptedTransport implements TransportInterface
     public function connect(): void { $this->connected = true; }
     public function close(): void { $this->connected = false; }
     public function isConnected(): bool { return $this->connected; }
+    public function beginOperation(): void {}
+    public function endOperation(): void {}
     public function writeAll(string $bytes): void
     {
         if (!$this->connected) { throw new TransportException('Not connected'); }

@@ -14,6 +14,8 @@ class StreamTransport implements TransportInterface
     /** @var resource|null */
     private $stream;
     private $buffer = '';
+    private $deadline;
+    private $operationDepth = 0;
 
     public function __construct(string $endpoint = 'unix:///var/run/rrdcached.sock', float $timeout = 5.0)
     {
@@ -53,11 +55,26 @@ class StreamTransport implements TransportInterface
         if (is_resource($this->stream)) { fclose($this->stream); }
         $this->stream = null;
         $this->buffer = '';
+        $this->deadline = null;
+        $this->operationDepth = 0;
     }
 
     public function __destruct() { $this->close(); }
 
     public function isConnected(): bool { return is_resource($this->stream); }
+
+    public function beginOperation(): void
+    {
+        $this->requireConnection();
+        if ($this->operationDepth === 0) { $this->deadline = hrtime(true) + $this->timeout * 1000000000; }
+        ++$this->operationDepth;
+    }
+
+    public function endOperation(): void
+    {
+        if ($this->operationDepth > 0) { --$this->operationDepth; }
+        if ($this->operationDepth === 0) { $this->deadline = null; }
+    }
 
     public function writeAll(string $bytes): void
     {
@@ -65,9 +82,11 @@ class StreamTransport implements TransportInterface
         if (!is_string($bytes)) { throw new \InvalidArgumentException('Expected string bytes'); }
         $length = strlen($bytes);
         $offset = 0;
+        $this->beginOperation();
         $complete = false;
         try {
             while ($offset < $length) {
+                $this->applyDeadline();
                 $written = @fwrite($this->stream, substr($bytes, $offset));
                 $meta = stream_get_meta_data($this->stream);
                 if (!empty($meta['timed_out'])) { $this->fail('Write timed out'); }
@@ -77,22 +96,31 @@ class StreamTransport implements TransportInterface
             $complete = true;
         } finally {
             if (!$complete) { $this->close(); }
+            $this->endOperation();
         }
     }
 
     public function readLine(): string
     {
-        $this->requireConnection();
-        while (true) {
-            $newline = strpos($this->buffer, "\n");
-            if ($newline !== false) {
-                if ($newline >= 1048576) { $this->fail('Response line exceeds 1 MiB'); }
-                $line = substr($this->buffer, 0, $newline + 1);
-                $this->buffer = (string) substr($this->buffer, $newline + 1);
-                return $line;
+        $this->beginOperation();
+        $complete = false;
+        try {
+            $this->applyDeadline();
+            while (true) {
+                $newline = strpos($this->buffer, "\n");
+                if ($newline !== false) {
+                    if ($newline >= 1048576) { $this->fail('Response line exceeds 1 MiB'); }
+                    $line = substr($this->buffer, 0, $newline + 1);
+                    $this->buffer = (string) substr($this->buffer, $newline + 1);
+                    $complete = true;
+                    return $line;
+                }
+                if (strlen($this->buffer) >= 1048576) { $this->fail('Response line exceeds 1 MiB'); }
+                $this->buffer .= $this->readChunk(8192);
             }
-            if (strlen($this->buffer) >= 1048576) { $this->fail('Response line exceeds 1 MiB'); }
-            $this->buffer .= $this->readChunk(8192);
+        } finally {
+            if (!$complete) { $this->close(); }
+            $this->endOperation();
         }
     }
 
@@ -102,18 +130,28 @@ class StreamTransport implements TransportInterface
         if (!is_int($length) || $length < 0 || $length > 67108864) {
             throw new \InvalidArgumentException('Byte length must be an integer from 0 to 64 MiB');
         }
-        while (strlen($this->buffer) < $length) {
-            $this->buffer .= $this->readChunk(min(8192, $length - strlen($this->buffer)));
+        $this->beginOperation();
+        $complete = false;
+        try {
+            $this->applyDeadline();
+            while (strlen($this->buffer) < $length) {
+                $this->buffer .= $this->readChunk(min(8192, $length - strlen($this->buffer)));
+            }
+            $bytes = (string) substr($this->buffer, 0, $length);
+            $this->buffer = (string) substr($this->buffer, $length);
+            $complete = true;
+            return $bytes;
+        } finally {
+            if (!$complete) { $this->close(); }
+            $this->endOperation();
         }
-        $bytes = (string) substr($this->buffer, 0, $length);
-        $this->buffer = (string) substr($this->buffer, $length);
-        return $bytes;
     }
 
     private function readChunk(int $length): string
     {
         $complete = false;
         try {
+            $this->applyDeadline();
             $chunk = @fread($this->stream, $length);
             $meta = stream_get_meta_data($this->stream);
             if (!empty($meta['timed_out'])) { $this->fail('Read timed out'); }
@@ -128,6 +166,16 @@ class StreamTransport implements TransportInterface
     private function requireConnection(): void
     {
         if (!$this->isConnected()) { throw new TransportException('Transport is not connected'); }
+    }
+
+    private function applyDeadline(): void
+    {
+        $remaining = ($this->deadline - hrtime(true)) / 1000000000;
+        if ($remaining <= 0) { $this->fail('Operation timed out'); }
+        $seconds = (int) $remaining;
+        $microseconds = (int) ceil(($remaining - $seconds) * 1000000);
+        if ($microseconds === 1000000) { ++$seconds; $microseconds = 0; }
+        if (!@stream_set_timeout($this->stream, $seconds, $microseconds)) { $this->fail('Cannot configure operation timeout'); }
     }
 
     private function fail(string $message): void
