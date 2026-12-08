@@ -87,4 +87,12 @@ class BinaryResponseTest extends TestCase
         $this->assertTrue(is_nan($data['value'][0]));
         $this->assertSame(1.0, $data['value'][1]);
     }
+
+    public function testMetadataAndDescriptorsShareTheAggregateResponseBudget(): void
+    {
+        $output = [];
+        exec(escapeshellarg(PHP_BINARY).' -d memory_limit=512M '.escapeshellarg(dirname(__DIR__).'/Support/binary-budget.php').' 2>&1', $output, $status);
+        $this->assertSame(0, $status, implode("\n", $output));
+    }
+
 }

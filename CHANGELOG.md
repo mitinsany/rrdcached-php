@@ -6,6 +6,12 @@ is used.
 
 ## [7.0.0] - 2026-12-08
 
+### Review fixes
+
+- Snapshot command arguments and enforce standalone CREATE -O before all option operands, including raw batches.
+- Accept named IPv6 scopes; handle the daemon recursive-create hint without desynchronizing following responses.
+- Bound the complete FETCHBIN wire response, including metadata, descriptors, values and terminators, to 64 MiB.
+
 ### Changed
 
 Use PHP 7.3 hrtime() for monotonic total operation deadlines. Partial reads/writes and successive response lines share the same budget; nested transport groups preserve the outer deadline, including BATCH acknowledgement, items and completion.
