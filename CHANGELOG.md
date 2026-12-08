@@ -4,7 +4,7 @@ Versions are derived from immutable Git tags. The PHP requirement is recorded in
 the `composer.json` belonging to each tag; no explicit Composer `version` field
 is used.
 
-## 2.0.0 — prepared, not published
+## [2.0.0] - 2026-12-08
 
 ### Changed
 
@@ -20,9 +20,9 @@ No call-site changes are required on PHP 5.5+; retain v1.0.0 on PHP 5.4. Older P
 
 ### Validation
 
-Unit tests passed on PHP 5.5, 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+Unit tests passed on PHP 5.5, 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints.
 
-## 1.0.0 — prepared, not published
+## [1.0.0] - 2026-12-08
 
 ### Added
 
@@ -83,8 +83,7 @@ See [README migration examples](README.md#migration-from-the-original-client).
 - Real rrdcached: 3 tests / 22 assertions per endpoint, TCP and Unix on PHP 5.4
   and 8.6. Hosted CI results are recorded separately when available.
 
-No stable release has been published yet. This entry records the current
-implementation; future modernization entries will be based on each actual diff.
+This entry records the implementation and validation of the PHP 5.4 foundation.
 
 Future release entries will state the minimum PHP version, concrete code and
 behavior changes, breaking changes, migration examples and actual validation.

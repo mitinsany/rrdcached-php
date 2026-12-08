@@ -11,6 +11,7 @@ permissions:
 jobs:
   unit:
     runs-on: ubuntu-22.04
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -25,10 +26,31 @@ jobs:
             composer: '2.2'
           - php: '7.1'
             composer: '2.2'
-          - php: '5.5'
-            lowest: true
-            composer: '2.2'
+          - php: '7.2'
+            composer: 'v2'
+          - php: '7.3'
+            composer: 'v2'
+          - php: '7.4'
+            composer: 'v2'
+          - php: '8.0'
+            composer: 'v2'
+          - php: '8.1'
+            composer: 'v2'
+          - php: '8.2'
+            composer: 'v2'
+          - php: '8.3'
+            composer: 'v2'
+          - php: '8.4'
+            composer: 'v2'
+          - php: '8.5'
+            composer: 'v2'
           - php: '8.6'
+            composer: 'v2'
+          - php: '5.5'
+            composer: '2.2'
+            lowest: true
+          - php: '8.6'
+            composer: 'v2'
             lowest: true
     name: PHP ${{ matrix.php }} / ${{ matrix.lowest && 'lowest' || 'highest' }}
     steps:
@@ -46,22 +68,14 @@ jobs:
         env:
           LOWEST: ${{ matrix.lowest && 'yes' || 'no' }}
           PHP_SERIES: ${{ matrix.php }}
-        run: |
-          if [ "$LOWEST" = yes ]; then
-            if [ "$PHP_SERIES" = '8.6' ]; then
-              composer update --no-interaction --prefer-dist --prefer-lowest --prefer-stable --with 'phpunit/phpunit:^13.0'
-            else
-              composer update --no-interaction --prefer-dist --prefer-lowest --prefer-stable
-            fi
-          else
-            composer update --no-interaction --prefer-dist
-          fi
+        run: sh tests/install-dev.sh
       - name: Syntax
         run: find src tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: composer test
 
   integration:
     runs-on: ubuntu-22.04
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -69,6 +83,8 @@ jobs:
         include:
           - php: '5.5'
             composer: '2.2'
+          - php: '8.6'
+            composer: 'v2'
     name: Daemon / PHP ${{ matrix.php }} / TCP + Unix
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
