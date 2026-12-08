@@ -15,6 +15,7 @@ class PartialStream
     public function stream_open($path, $mode, $options, &$openedPath) { return true; }
     public function stream_write($data)
     {
+        if (self::$throw === 'error') { throw new \Error('I/O callback failed'); }
         if (self::$throw) { throw new \RuntimeException('I/O callback failed'); }
         if (self::$limit > 0 && ++self::$calls % 2 === 0) { return 0; }
         $chunk = substr($data, 0, self::$limit);
@@ -22,7 +23,7 @@ class PartialStream
         return strlen($chunk);
     }
     public function stream_eof() { return false; }
-    public function stream_read($length) { throw new \RuntimeException('I/O callback failed'); }
+    public function stream_read($length) { if (self::$throw === 'error') { throw new \Error('I/O callback failed'); } throw new \RuntimeException('I/O callback failed'); }
     public function stream_stat() { return []; }
     public function stream_close() {}
 }

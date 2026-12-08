@@ -6,6 +6,12 @@ is used.
 
 ## [6.0.0] - 2026-12-08
 
+### Review fixes
+
+- Snapshot command arguments and enforce standalone CREATE -O before all option operands, including raw batches.
+- Accept named IPv6 scopes; handle the daemon recursive-create hint without desynchronizing following responses.
+- Bound the complete FETCHBIN wire response, including metadata, descriptors, values and terminators, to 64 MiB.
+
 ### Changed
 
 Implement bounded FETCHBIN decoding with explicit little/big-endian doubles using the PHP 7.2 pack/unpack facilities. Validate metadata, counts, record sizes, duplicate data sources and terminators; binary records never go through the text line reader. Response::getDataSets() exposes decoded values, preserving NaN.
