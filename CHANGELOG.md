@@ -6,6 +6,33 @@ is used.
 
 ## [4.0.0] - 2026-12-08
 
+### Review fixes
+
+- Snapshot command arguments and enforce standalone CREATE -O before all option operands, including raw batches.
+- Accept named IPv6 scopes; handle the daemon recursive-create hint without desynchronizing following responses.
+
+### Custom transport migration (breaking)
+
+Implementers must use these exact method signatures; omitting the return types can cause a fatal compatibility error:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace RrdCached;
+
+interface TransportInterface
+{
+    public function connect();
+    public function close();
+    public function isConnected(): bool;
+    public function writeAll(string $bytes);
+    public function readLine(): string;
+    public function readBytes(int $length): string;
+}
+```
+
 ### Changed
 
 Adopt PHP 7.0 scalar parameter and return declarations with strict_types in library source and tests. Native programming errors remain distinct from network/protocol failures; finally cleanup also protects Error exits.
