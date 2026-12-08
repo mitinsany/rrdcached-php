@@ -6,6 +6,10 @@ is used.
 
 ## [5.0.0] - 2026-12-08
 
+### License
+
+- The refactored release is offered under MIT at the owner's request. Historical snapshots retain their recorded GPL license.
+
 ### Review fixes
 
 - Snapshot command arguments and enforce standalone CREATE -O before all option operands, including raw batches.
