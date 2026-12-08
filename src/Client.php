@@ -83,6 +83,7 @@ class Client
         $commands = $batch->getCommands();
         if (!$commands) { return new BatchResult([]); }
         $ack = $this->execute(new Command('BATCH'));
+        $complete = false;
         try {
             if ($ack->getCode() !== 0) { throw new ProtocolException('Invalid BATCH acknowledgement'); }
             foreach ($commands as $command) {
@@ -102,10 +103,11 @@ class Client
                 }
                 $errors[$number] = ['command' => $commands[$number - 1], 'message' => $match[2]];
             }
-            return new BatchResult($errors);
-        } catch (\Exception $e) {
-            $this->close();
-            throw $e;
+            $result = new BatchResult($errors);
+            $complete = true;
+            return $result;
+        } finally {
+            if (!$complete) { $this->close(); }
         }
     }
 
@@ -113,21 +115,20 @@ class Client
     {
         try {
             $this->transport->writeAll("QUIT\n");
-        } catch (\Exception $e) {
+        } finally {
             $this->close();
-            throw $e;
         }
-        $this->close();
     }
 
     private function execute(Command $command)
     {
+        $complete = false;
         try {
             $this->transport->writeAll($command->toWire());
             $response = $this->reader->read([$this->transport, 'readLine']);
-        } catch (\Exception $e) {
-            $this->close();
-            throw $e;
+            $complete = true;
+        } finally {
+            if (!$complete) { $this->close(); }
         }
         if (!$response->isSuccess()) { throw new ServerException($command, $response); }
         return $response;

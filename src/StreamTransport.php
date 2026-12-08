@@ -63,6 +63,7 @@ class StreamTransport implements TransportInterface
         if (!is_string($bytes)) { throw new \InvalidArgumentException('Expected string bytes'); }
         $length = strlen($bytes);
         $offset = 0;
+        $complete = false;
         try {
             while ($offset < $length) {
                 $written = @fwrite($this->stream, substr($bytes, $offset));
@@ -71,9 +72,9 @@ class StreamTransport implements TransportInterface
                 if ($written === false || $written === 0) { $this->fail('Write failed or made no progress'); }
                 $offset += $written;
             }
-        } catch (\Exception $e) {
-            $this->close();
-            throw $e;
+            $complete = true;
+        } finally {
+            if (!$complete) { $this->close(); }
         }
     }
 
@@ -109,15 +110,16 @@ class StreamTransport implements TransportInterface
 
     private function readChunk($length)
     {
+        $complete = false;
         try {
             $chunk = @fread($this->stream, $length);
             $meta = stream_get_meta_data($this->stream);
             if (!empty($meta['timed_out'])) { $this->fail('Read timed out'); }
             if ($chunk === false || $chunk === '') { $this->fail('Unexpected EOF or failed read'); }
+            $complete = true;
             return $chunk;
-        } catch (\Exception $e) {
-            $this->close();
-            throw $e;
+        } finally {
+            if (!$complete) { $this->close(); }
         }
     }
 

@@ -43,11 +43,13 @@ class DaemonTest extends TestCase
         $client->quit();
         $this->assertFalse($client->isConnected());
 
-        $path = getenv('RRDCACHED_TEST_DIR').'/'.$file;
-        $output = [];
-        exec('rrdtool last '.escapeshellarg($path).' 2>&1', $output, $status);
-        $this->assertSame(0, $status, implode("\n", $output));
-        $this->assertSame('1699999920', trim(implode("\n", $output)));
+        if (!getenv('RRDCACHED_TEST_EXTERNAL_RRDTOOL')) {
+            $path = getenv('RRDCACHED_TEST_DIR').'/'.$file;
+            $output = [];
+            exec('rrdtool last '.escapeshellarg($path).' 2>&1', $output, $status);
+            $this->assertSame(0, $status, implode("\n", $output));
+            $this->assertSame('1699999920', trim(implode("\n", $output)));
+        }
     }
 
     public function testEscapingAndNonOverwritingCreation()

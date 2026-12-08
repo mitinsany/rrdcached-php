@@ -4,6 +4,24 @@ Versions are derived from immutable Git tags. The PHP requirement is recorded in
 the `composer.json` belonging to each tag; no explicit Composer `version` field
 is used.
 
+## 2.0.0 — prepared, not published
+
+### Changed
+
+Use PHP 5.5 finally blocks for connection cleanup without catch/rethrow duplication. The cleanup preserves the original I/O or protocol exception.
+
+### Breaking changes
+
+Minimum PHP: >=5.4 → >=5.5. Source now uses finally and no longer parses on PHP 5.4. Public operation signatures are unchanged.
+
+### Migration
+
+No call-site changes are required on PHP 5.5+; retain v1.0.0 on PHP 5.4. Older PHP installations can retain v1.0.0.
+
+### Validation
+
+Unit tests passed on PHP 5.5, 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+
 ## 1.0.0 — prepared, not published
 
 ### Added
