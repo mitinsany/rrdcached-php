@@ -30,7 +30,11 @@ class Command
             $snapshot[] = is_int($argument) ? (int) $argument : (string) $argument;
         }
         $this->name = strtoupper($name);
-        $this->arguments = $arguments;
+        if ($this->name === 'CREATE') {
+            if (!$snapshot) { throw new \InvalidArgumentException('CREATE requires a filename'); }
+            if (!isset($snapshot[1]) || $snapshot[1] !== '-O') { array_splice($snapshot, 1, 0, ['-O']); }
+        }
+        $this->arguments = $snapshot;
     }
 
     public function getName(): string
