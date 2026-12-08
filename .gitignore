@@ -1,4 +1,7 @@
 vendor/
 .idea/
 composer.lock
+.build/
+.phpunit.cache/
+.phpunit.result.cache
 
