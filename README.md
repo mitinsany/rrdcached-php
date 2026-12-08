@@ -1,7 +1,7 @@
 # rrdcached-php
 
 A synchronous TCP/Unix client for RRDCacheD with explicit errors and batches.
-This release targets PHP 8.5–8.6; earlier tagged majors retain older PHP support. Release preparation is in
+This release targets PHP 8.6; earlier tagged majors retain older PHP support. Release preparation is in
 progress; compatibility claims for a release are backed by its own CI results.
 
 ```php
@@ -9,6 +9,7 @@ use RrdCached\Client;
 
 $client = Client::fromEndpoint('unix:///var/run/rrdcached.sock', 5.0);
 // Or: tcp://127.0.0.1:42217 (IPv6: tcp://[::1]:42217).
+// Explicit timeout units: Time\Duration::fromMilliseconds(250) instead of 5.0.
 $client->connect();
 $client->update('metrics.rrd', ['1700000000:12:24', '1700000060:13:25']);
 $client->flush('metrics.rrd');
@@ -35,7 +36,9 @@ Transport and invalid-protocol failures close it; the caller must explicitly
 reconnect. Commands are never replayed automatically.
 
 `connect()`, `close()` and `quit()` perform lifecycle actions without response
-values. Closing is idempotent. QUIT does not wait for a response. Timeouts bound the complete command or batch using monotonic time; partial
+values. Closing is idempotent. QUIT does not wait for a response. Timeouts accept numeric seconds or native `Time\Duration` values; zero, negative
+and non-finite timeouts are rejected. Stream I/O has microsecond timeout
+granularity. Timeouts bound the complete command or batch using monotonic time; partial
 reads/writes cannot restart the budget. Custom transports implement nested
 `beginOperation()` / `endOperation()` groups, sharing the outer deadline. Lines are limited to 1 MiB, responses to 100,000 lines / 64 MiB.
 

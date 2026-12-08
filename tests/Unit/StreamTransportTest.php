@@ -163,13 +163,30 @@ class StreamTransportTest extends TestCase
 
     public function testSlowDripCannotExtendResponseDeadline(): void { $this->assertDripDeadline('response'); }
 
-    private function assertDripDeadline(string $mode): void
+    public function testNativeDurationControlsFractionalDeadline(): void
+    {
+        $this->assertDripDeadline('line', \Time\Duration::fromMilliseconds(50));
+        $this->assertInstanceOf('RrdCached\\Client', \RrdCached\Client::fromEndpoint(
+            'tcp://localhost:42217', \Time\Duration::fromMilliseconds(250)));
+    }
+
+    public function testRejectsNonpositiveAndOversizedNativeDurations(): void
+    {
+        foreach ([\Time\Duration::fromSeconds(0), \Time\Duration::fromMilliseconds(10)->negate(),
+            \Time\Duration::fromSeconds(2147483647, 1)] as $timeout) {
+            $this->assertThrows('InvalidArgumentException', function () use ($timeout) {
+                new StreamTransport('tcp://localhost:42217', $timeout);
+            });
+        }
+    }
+
+    private function assertDripDeadline(string $mode, float|\Time\Duration $timeout = 0.1): void
     {
             $process = proc_open(escapeshellarg(PHP_BINARY).' '.escapeshellarg(dirname(__DIR__).'/Support/drip-peer.php').' '.$mode,
                 [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
             try {
                 $address = trim(fgets($pipes[1]));
-                $transport = new StreamTransport('tcp://'.$address, 0.1);
+                $transport = new StreamTransport('tcp://'.$address, $timeout);
                 $transport->connect();
                 $client = new \RrdCached\Client($transport);
                 $e = $this->assertThrows('RrdCached\\Exception\\TransportException', function () use ($mode, $transport, $client) {

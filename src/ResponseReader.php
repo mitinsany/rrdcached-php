@@ -68,7 +68,7 @@ class ResponseReader
             if (!is_string($payload) || strlen($payload) !== $count * 8 || $readBytes(1) !== "\n") {
                 throw new ProtocolException('Truncated FETCHBIN payload or missing terminator');
             }
-            $dataSets[$name] = $count === 0 ? [] : array_values(unpack($match[4] === 'BIG' ? 'E*' : 'e*', $payload));
+            $dataSets[$name] = $count === 0 ? [] : array_values(unpack($match[4] === 'BIG' ? 'd>*' : 'd<*', $payload));
             $lines[] = substr($line, 0, -1);
         }
         return new Response($code, $message, $lines, $dataSets);

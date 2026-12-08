@@ -4,6 +4,24 @@ Versions are derived from immutable Git tags. The PHP requirement is recorded in
 the `composer.json` belonging to each tag; no explicit Composer `version` field
 is used.
 
+## 15.0.0 — prepared, not published
+
+### Changed
+
+Accept native PHP 8.6 Time\\Duration timeouts alongside numeric seconds, preserving fractional values and rejecting negative, zero or oversized durations before I/O. Use explicit d</d> endian modifiers for FETCHBIN doubles, verified against raw byte fixtures and a real daemon.
+
+### Breaking changes
+
+Minimum PHP: >=8.5 → >=8.6. Minimum PHP is 8.6. StreamTransport and Client::fromEndpoint accept float|Time\\Duration. Existing numeric seconds remain valid; stream I/O still has microsecond OS timeout granularity despite nanosecond Duration input.
+
+### Migration
+
+Optionally pass Time\\Duration::fromMilliseconds(250) for an explicit timeout unit. Existing float values work unchanged. The new global stream error store is not used: socket connection failures do not populate it in the verified runtime; current-operation errno/message handling avoids stale diagnostics. Older PHP installations can retain v14.0.0.
+
+### Validation
+
+Unit tests passed on PHP 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+
 ## 14.0.0 — prepared, not published
 
 ### Changed

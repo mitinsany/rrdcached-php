@@ -21,7 +21,7 @@ class Client
         $this->reader = new ResponseReader();
     }
 
-    public static function fromEndpoint(string $endpoint = 'unix:///var/run/rrdcached.sock', float $timeout = 5.0): self
+    public static function fromEndpoint(string $endpoint = 'unix:///var/run/rrdcached.sock', float|\Time\Duration $timeout = 5.0): self
     {
         return new self(new StreamTransport($endpoint, $timeout));
     }

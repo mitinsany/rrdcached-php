@@ -14,15 +14,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.5', '8.6']
+        php: ['8.6']
         lowest: [false]
         include:
-          - php: '8.5'
-            composer: 'v2'
           - php: '8.6'
             composer: 'v2'
-          - php: '8.5'
-            lowest: true
           - php: '8.6'
             lowest: true
     name: PHP ${{ matrix.php }} / ${{ matrix.lowest && 'lowest' || 'highest' }}
@@ -51,10 +47,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.5', '8.6']
+        php: ['8.6']
         include:
-          - php: '8.5'
-            composer: 'v2'
           - php: '8.6'
             composer: 'v2'
     name: Daemon / PHP ${{ matrix.php }} / TCP + Unix

@@ -17,13 +17,20 @@ class StreamTransport implements TransportInterface
     private ?float $deadline = null;
     private int $operationDepth = 0;
 
-    public function __construct(string $endpoint = 'unix:///var/run/rrdcached.sock', float $timeout = 5.0)
+    public function __construct(string $endpoint = 'unix:///var/run/rrdcached.sock', float|\Time\Duration $timeout = 5.0)
     {
         $tcp = preg_match('~\Atcp://(?:\[[0-9a-fA-F:.%]+\]|[^:/\s]+):([0-9]{1,5})\z~', $endpoint, $match)
             && (int) $match[1] > 0 && (int) $match[1] <= 65535;
         $unix = strpos($endpoint, 'unix:///') === 0 && strlen($endpoint) > 8;
         if ((!$tcp && !$unix) || strpbrk($endpoint, "\r\n\0") !== false) {
             throw new \InvalidArgumentException('Expected tcp://host:port or unix:///absolute/path');
+        }
+        if ($timeout instanceof \Time\Duration) {
+            if ($timeout->negative || ($timeout->seconds === 0 && $timeout->nanoseconds === 0)
+                || $timeout->seconds > 2147483647 || ($timeout->seconds === 2147483647 && $timeout->nanoseconds > 0)) {
+                throw new \InvalidArgumentException('Duration must be positive and at most 2147483647 seconds');
+            }
+            $timeout = $timeout->seconds + $timeout->nanoseconds / 1000000000;
         }
         if (!is_finite($timeout)
             || $timeout <= 0 || $timeout > 2147483647) {
