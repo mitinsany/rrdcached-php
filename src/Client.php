@@ -76,6 +76,7 @@ class Client
         return $this->execute(Command::fetch($filename, $consolidation, $start, $end, $dataSources, true));
     }
 
+    #[\NoDiscard]
     public function executeBatch(Batch $batch): BatchResult
     {
         $commands = $batch->getCommands();

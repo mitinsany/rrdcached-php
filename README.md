@@ -1,7 +1,7 @@
 # rrdcached-php
 
 A synchronous TCP/Unix client for RRDCacheD with explicit errors and batches.
-This release targets PHP 8.4–8.6; earlier tagged majors retain older PHP support. Release preparation is in
+This release targets PHP 8.5–8.6; earlier tagged majors retain older PHP support. Release preparation is in
 progress; compatibility claims for a release are backed by its own CI results.
 
 ```php
@@ -80,7 +80,9 @@ foreach ($result->getErrors() as $number => $error) {
 }
 ```
 
-Always inspect the result: item errors do not throw a server exception and
+The executeBatch() result is marked `#[NoDiscard]`: dropping it emits a native
+PHP warning. Assign and inspect it, or explicitly use `(void)` when discarding
+is intentional. Item errors do not throw a server exception and
 successful commands have already executed. Transport/protocol failures and a
 rejected BATCH acknowledgement throw. Batches support CREATE, UPDATE, FLUSH and
 FORGET. They never create/retry failed updates implicitly. Empty batches perform

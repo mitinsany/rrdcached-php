@@ -4,6 +4,24 @@ Versions are derived from immutable Git tags. The PHP requirement is recorded in
 the `composer.json` belonging to each tag; no explicit Composer `version` field
 is used.
 
+## 14.0.0 — prepared, not published
+
+### Changed
+
+Use PHP 8.5 NoDiscard on Client::executeBatch(): silently dropping its result now emits the native warning, helping expose per-command failures. Assignment/inspection or an explicit void cast is accepted.
+
+### Breaking changes
+
+Minimum PHP: >=8.4 → >=8.5. Minimum PHP is 8.5. Existing code that calls executeBatch() as a statement now produces a warning; an application error handler may convert that warning into an exception.
+
+### Migration
+
+Inspect the returned BatchResult and handle getErrors(). If ignoring the result is an intentional policy, write (void) $client->executeBatch($batch) explicitly. Fluent Batch::add() is not marked NoDiscard. Older PHP installations can retain v13.0.0.
+
+### Validation
+
+Unit tests passed on PHP 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+
 ## 13.0.0 — prepared, not published
 
 ### Changed

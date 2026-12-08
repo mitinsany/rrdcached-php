@@ -130,4 +130,24 @@ class BatchTest extends TestCase
         $this->assertTrue($client->executeBatch(Batch::fromCommands($commands))->isSuccess());
         $this->assertSame(["BATCH\n", "FLUSH x\n", "FORGET x\n", ".\n"], $transport->writes);
     }
+
+    public function testIgnoredBatchResultWarnsButExplicitHandlingDoesNot(): void
+    {
+        $client = new Client(new ScriptedTransport([]));
+        $warnings = [];
+        set_error_handler(function (int $severity, string $message) use (&$warnings): bool {
+            $warnings[] = [$severity, $message];
+            return true;
+        });
+        try {
+            $client->executeBatch(new Batch());
+            $result = $client->executeBatch(new Batch());
+            (void) $client->executeBatch(new Batch());
+        } finally {
+            restore_error_handler();
+        }
+        $this->assertTrue($result->isSuccess());
+        $this->assertCount(1, $warnings);
+        $this->assertTrue(strpos($warnings[0][1], 'executeBatch') !== false);
+    }
 }
