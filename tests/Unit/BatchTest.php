@@ -42,7 +42,7 @@ class BatchTest extends TestCase
         $client = new Client($transport);
         $client->connect();
         $batch = $this->batch();
-        $this->assertThrows('RrdCached\\Exception\\ServerException', function () use ($client, $batch) { $client->executeBatch($batch); });
+        $this->assertThrows('RrdCached\\Exception\\ServerException', function () use ($client, $batch) { return $client->executeBatch($batch); });
         $this->assertSame(["BATCH\n"], $transport->writes);
     }
 
@@ -53,7 +53,7 @@ class BatchTest extends TestCase
             $client = new Client($transport);
             $client->connect();
             $batch = $this->batch();
-            $this->assertThrows('RrdCached\\Exception\\ProtocolException', function () use ($client, $batch) { $client->executeBatch($batch); });
+            $this->assertThrows('RrdCached\\Exception\\ProtocolException', function () use ($client, $batch) { return $client->executeBatch($batch); });
             $this->assertFalse($client->isConnected());
         }
     }
