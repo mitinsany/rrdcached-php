@@ -131,3 +131,8 @@ real-daemon integration at the compatibility endpoints. The development workflow
 also checks the minimum runtime of every prepared older release from the exact
 commit in the release manifest. PHPUnit is a development dependency
 and its compatible version is resolved for the selected runtime.
+
+## License
+
+The refactored releases are available under the [MIT License](LICENSE).
+Historical commits retain the license recorded in their own snapshots.

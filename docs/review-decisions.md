@@ -46,3 +46,12 @@ completed runs and distinguishes earlier runs from the final correction pass.
 - Language features are adopted when useful. Rejected features and their reasons
   are recorded in the PHP language roadmap; the blocking client does not acquire
   artificial asynchronous infrastructure.
+
+## Subsequent owner decision: MIT
+
+The owner requested MIT for the refactored releases. LICENSE and Composer
+metadata now declare MIT in all 15 unpublished release targets. The only external
+commit found (`f4987a2`) changed `continue` to `continue 2` in the deleted legacy
+batch handler; that handler is absent from the refactored release trees.
+Historical GPL snapshots are preserved. Local unpublished tags were updated;
+their previous annotated tag objects remain under `refs/archive/pre-mit/`.

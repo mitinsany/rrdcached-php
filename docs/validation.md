@@ -93,3 +93,11 @@ commits retain the same library, tests, workflow and candidate commit catalog.
 All 15 annotated tags have been created locally and verified against the catalog.
 They have not been pushed; GitHub Releases and Packagist publication remain pending
 the publication decision.
+
+## MIT metadata update
+
+The owner subsequently requested MIT. All release targets changed only LICENSE,
+the Composer license field, README and changelog. The src, tests and workflow
+Git trees are byte-identical to their tested code snapshots. Machine-readable
+results preserve `tested_commit` separately from the new MIT tag target.
+Composer selection is checked again against the updated annotated local tags.

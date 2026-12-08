@@ -4,962 +4,1202 @@
     {
       "tag": "v1.0.0",
       "php": "5.4",
-      "commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 187 assertions)"
+      "summary": "OK (35 tests, 187 assertions)",
+      "tested_commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v1.0.0",
       "php": "5.5",
-      "commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 187 assertions)"
+      "summary": "OK (35 tests, 187 assertions)",
+      "tested_commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v1.0.0",
       "php": "5.6",
-      "commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 187 assertions)"
+      "summary": "OK (35 tests, 187 assertions)",
+      "tested_commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v1.0.0",
       "php": "7.0",
-      "commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v1.0.0",
       "php": "7.1",
-      "commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v1.0.0",
       "php": "7.2",
-      "commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v1.0.0",
       "php": "7.3",
-      "commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v1.0.0",
       "php": "7.4",
-      "commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v1.0.0",
       "php": "8.0",
-      "commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v1.0.0",
       "php": "8.1",
-      "commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v1.0.0",
       "php": "8.2",
-      "commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v1.0.0",
       "php": "8.3",
-      "commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v1.0.0",
       "php": "8.4",
-      "commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v1.0.0",
       "php": "8.5",
-      "commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v1.0.0",
       "php": "8.6",
-      "commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v2.0.0",
       "php": "5.5",
-      "commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "commit": "4ec9bb11c75c7c670dbd2b1726e80027d332cd46",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 187 assertions)"
+      "summary": "OK (35 tests, 187 assertions)",
+      "tested_commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v2.0.0",
       "php": "5.6",
-      "commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "commit": "4ec9bb11c75c7c670dbd2b1726e80027d332cd46",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 187 assertions)"
+      "summary": "OK (35 tests, 187 assertions)",
+      "tested_commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v2.0.0",
       "php": "7.0",
-      "commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "commit": "4ec9bb11c75c7c670dbd2b1726e80027d332cd46",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v2.0.0",
       "php": "7.1",
-      "commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "commit": "4ec9bb11c75c7c670dbd2b1726e80027d332cd46",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v2.0.0",
       "php": "7.2",
-      "commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "commit": "4ec9bb11c75c7c670dbd2b1726e80027d332cd46",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v2.0.0",
       "php": "7.3",
-      "commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "commit": "4ec9bb11c75c7c670dbd2b1726e80027d332cd46",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v2.0.0",
       "php": "7.4",
-      "commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "commit": "4ec9bb11c75c7c670dbd2b1726e80027d332cd46",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v2.0.0",
       "php": "8.0",
-      "commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "commit": "4ec9bb11c75c7c670dbd2b1726e80027d332cd46",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v2.0.0",
       "php": "8.1",
-      "commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "commit": "4ec9bb11c75c7c670dbd2b1726e80027d332cd46",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v2.0.0",
       "php": "8.2",
-      "commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "commit": "4ec9bb11c75c7c670dbd2b1726e80027d332cd46",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v2.0.0",
       "php": "8.3",
-      "commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "commit": "4ec9bb11c75c7c670dbd2b1726e80027d332cd46",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v2.0.0",
       "php": "8.4",
-      "commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "commit": "4ec9bb11c75c7c670dbd2b1726e80027d332cd46",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v2.0.0",
       "php": "8.5",
-      "commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "commit": "4ec9bb11c75c7c670dbd2b1726e80027d332cd46",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v2.0.0",
       "php": "8.6",
-      "commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "commit": "4ec9bb11c75c7c670dbd2b1726e80027d332cd46",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (35 tests, 198 assertions)"
+      "summary": "OK (35 tests, 198 assertions)",
+      "tested_commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v3.0.0",
       "php": "5.6",
-      "commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "commit": "7ee9602cb707ea05811289885747a81b51950f11",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (36 tests, 191 assertions)"
+      "summary": "OK (36 tests, 191 assertions)",
+      "tested_commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v3.0.0",
       "php": "7.0",
-      "commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "commit": "7ee9602cb707ea05811289885747a81b51950f11",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (36 tests, 202 assertions)"
+      "summary": "OK (36 tests, 202 assertions)",
+      "tested_commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v3.0.0",
       "php": "7.1",
-      "commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "commit": "7ee9602cb707ea05811289885747a81b51950f11",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (36 tests, 202 assertions)"
+      "summary": "OK (36 tests, 202 assertions)",
+      "tested_commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v3.0.0",
       "php": "7.2",
-      "commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "commit": "7ee9602cb707ea05811289885747a81b51950f11",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (36 tests, 202 assertions)"
+      "summary": "OK (36 tests, 202 assertions)",
+      "tested_commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v3.0.0",
       "php": "7.3",
-      "commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "commit": "7ee9602cb707ea05811289885747a81b51950f11",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (36 tests, 202 assertions)"
+      "summary": "OK (36 tests, 202 assertions)",
+      "tested_commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v3.0.0",
       "php": "7.4",
-      "commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "commit": "7ee9602cb707ea05811289885747a81b51950f11",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (36 tests, 202 assertions)"
+      "summary": "OK (36 tests, 202 assertions)",
+      "tested_commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v3.0.0",
       "php": "8.0",
-      "commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "commit": "7ee9602cb707ea05811289885747a81b51950f11",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (36 tests, 202 assertions)"
+      "summary": "OK (36 tests, 202 assertions)",
+      "tested_commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v3.0.0",
       "php": "8.1",
-      "commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "commit": "7ee9602cb707ea05811289885747a81b51950f11",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (36 tests, 202 assertions)"
+      "summary": "OK (36 tests, 202 assertions)",
+      "tested_commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v3.0.0",
       "php": "8.2",
-      "commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "commit": "7ee9602cb707ea05811289885747a81b51950f11",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (36 tests, 202 assertions)"
+      "summary": "OK (36 tests, 202 assertions)",
+      "tested_commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v3.0.0",
       "php": "8.3",
-      "commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "commit": "7ee9602cb707ea05811289885747a81b51950f11",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (36 tests, 202 assertions)"
+      "summary": "OK (36 tests, 202 assertions)",
+      "tested_commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v3.0.0",
       "php": "8.4",
-      "commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "commit": "7ee9602cb707ea05811289885747a81b51950f11",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (36 tests, 202 assertions)"
+      "summary": "OK (36 tests, 202 assertions)",
+      "tested_commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v3.0.0",
       "php": "8.5",
-      "commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "commit": "7ee9602cb707ea05811289885747a81b51950f11",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (36 tests, 202 assertions)"
+      "summary": "OK (36 tests, 202 assertions)",
+      "tested_commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v3.0.0",
       "php": "8.6",
-      "commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "commit": "7ee9602cb707ea05811289885747a81b51950f11",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (36 tests, 202 assertions)"
+      "summary": "OK (36 tests, 202 assertions)",
+      "tested_commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v4.0.0",
       "php": "7.0",
-      "commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "commit": "eeae185dd4de6e0d0d2cbbca318e41ea0f15bd8d",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (38 tests, 206 assertions)"
+      "summary": "OK (38 tests, 206 assertions)",
+      "tested_commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v4.0.0",
       "php": "7.1",
-      "commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "commit": "eeae185dd4de6e0d0d2cbbca318e41ea0f15bd8d",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (38 tests, 206 assertions)"
+      "summary": "OK (38 tests, 206 assertions)",
+      "tested_commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v4.0.0",
       "php": "7.2",
-      "commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "commit": "eeae185dd4de6e0d0d2cbbca318e41ea0f15bd8d",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (38 tests, 206 assertions)"
+      "summary": "OK (38 tests, 206 assertions)",
+      "tested_commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v4.0.0",
       "php": "7.3",
-      "commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "commit": "eeae185dd4de6e0d0d2cbbca318e41ea0f15bd8d",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (38 tests, 206 assertions)"
+      "summary": "OK (38 tests, 206 assertions)",
+      "tested_commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v4.0.0",
       "php": "7.4",
-      "commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "commit": "eeae185dd4de6e0d0d2cbbca318e41ea0f15bd8d",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (38 tests, 206 assertions)"
+      "summary": "OK (38 tests, 206 assertions)",
+      "tested_commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v4.0.0",
       "php": "8.0",
-      "commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "commit": "eeae185dd4de6e0d0d2cbbca318e41ea0f15bd8d",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (38 tests, 206 assertions)"
+      "summary": "OK (38 tests, 206 assertions)",
+      "tested_commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v4.0.0",
       "php": "8.1",
-      "commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "commit": "eeae185dd4de6e0d0d2cbbca318e41ea0f15bd8d",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (38 tests, 206 assertions)"
+      "summary": "OK (38 tests, 206 assertions)",
+      "tested_commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v4.0.0",
       "php": "8.2",
-      "commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "commit": "eeae185dd4de6e0d0d2cbbca318e41ea0f15bd8d",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (38 tests, 206 assertions)"
+      "summary": "OK (38 tests, 206 assertions)",
+      "tested_commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v4.0.0",
       "php": "8.3",
-      "commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "commit": "eeae185dd4de6e0d0d2cbbca318e41ea0f15bd8d",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (38 tests, 206 assertions)"
+      "summary": "OK (38 tests, 206 assertions)",
+      "tested_commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v4.0.0",
       "php": "8.4",
-      "commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "commit": "eeae185dd4de6e0d0d2cbbca318e41ea0f15bd8d",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (38 tests, 206 assertions)"
+      "summary": "OK (38 tests, 206 assertions)",
+      "tested_commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v4.0.0",
       "php": "8.5",
-      "commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "commit": "eeae185dd4de6e0d0d2cbbca318e41ea0f15bd8d",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (38 tests, 206 assertions)"
+      "summary": "OK (38 tests, 206 assertions)",
+      "tested_commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v4.0.0",
       "php": "8.6",
-      "commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "commit": "eeae185dd4de6e0d0d2cbbca318e41ea0f15bd8d",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (38 tests, 206 assertions)"
+      "summary": "OK (38 tests, 206 assertions)",
+      "tested_commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v5.0.0",
       "php": "7.1",
-      "commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "commit": "719e4df6677908a3efd5cf688b5ba691a06c9ff5",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (40 tests, 212 assertions)"
+      "summary": "OK (40 tests, 212 assertions)",
+      "tested_commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v5.0.0",
       "php": "7.2",
-      "commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "commit": "719e4df6677908a3efd5cf688b5ba691a06c9ff5",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (40 tests, 212 assertions)"
+      "summary": "OK (40 tests, 212 assertions)",
+      "tested_commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v5.0.0",
       "php": "7.3",
-      "commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "commit": "719e4df6677908a3efd5cf688b5ba691a06c9ff5",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (40 tests, 212 assertions)"
+      "summary": "OK (40 tests, 212 assertions)",
+      "tested_commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v5.0.0",
       "php": "7.4",
-      "commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "commit": "719e4df6677908a3efd5cf688b5ba691a06c9ff5",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (40 tests, 212 assertions)"
+      "summary": "OK (40 tests, 212 assertions)",
+      "tested_commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v5.0.0",
       "php": "8.0",
-      "commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "commit": "719e4df6677908a3efd5cf688b5ba691a06c9ff5",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (40 tests, 212 assertions)"
+      "summary": "OK (40 tests, 212 assertions)",
+      "tested_commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v5.0.0",
       "php": "8.1",
-      "commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "commit": "719e4df6677908a3efd5cf688b5ba691a06c9ff5",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (40 tests, 212 assertions)"
+      "summary": "OK (40 tests, 212 assertions)",
+      "tested_commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v5.0.0",
       "php": "8.2",
-      "commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "commit": "719e4df6677908a3efd5cf688b5ba691a06c9ff5",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (40 tests, 212 assertions)"
+      "summary": "OK (40 tests, 212 assertions)",
+      "tested_commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v5.0.0",
       "php": "8.3",
-      "commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "commit": "719e4df6677908a3efd5cf688b5ba691a06c9ff5",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (40 tests, 212 assertions)"
+      "summary": "OK (40 tests, 212 assertions)",
+      "tested_commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v5.0.0",
       "php": "8.4",
-      "commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "commit": "719e4df6677908a3efd5cf688b5ba691a06c9ff5",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (40 tests, 212 assertions)"
+      "summary": "OK (40 tests, 212 assertions)",
+      "tested_commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v5.0.0",
       "php": "8.5",
-      "commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "commit": "719e4df6677908a3efd5cf688b5ba691a06c9ff5",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (40 tests, 212 assertions)"
+      "summary": "OK (40 tests, 212 assertions)",
+      "tested_commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v5.0.0",
       "php": "8.6",
-      "commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "commit": "719e4df6677908a3efd5cf688b5ba691a06c9ff5",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (40 tests, 212 assertions)"
+      "summary": "OK (40 tests, 212 assertions)",
+      "tested_commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v6.0.0",
       "php": "7.2",
-      "commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "commit": "0aee13d9eddc5b0c4cc33c92d30b7ff4442477cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (46 tests, 231 assertions)"
+      "summary": "OK (46 tests, 231 assertions)",
+      "tested_commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v6.0.0",
       "php": "7.3",
-      "commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "commit": "0aee13d9eddc5b0c4cc33c92d30b7ff4442477cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (46 tests, 231 assertions)"
+      "summary": "OK (46 tests, 231 assertions)",
+      "tested_commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v6.0.0",
       "php": "7.4",
-      "commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "commit": "0aee13d9eddc5b0c4cc33c92d30b7ff4442477cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (46 tests, 231 assertions)"
+      "summary": "OK (46 tests, 231 assertions)",
+      "tested_commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v6.0.0",
       "php": "8.0",
-      "commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "commit": "0aee13d9eddc5b0c4cc33c92d30b7ff4442477cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (46 tests, 231 assertions)"
+      "summary": "OK (46 tests, 231 assertions)",
+      "tested_commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v6.0.0",
       "php": "8.1",
-      "commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "commit": "0aee13d9eddc5b0c4cc33c92d30b7ff4442477cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (46 tests, 231 assertions)"
+      "summary": "OK (46 tests, 231 assertions)",
+      "tested_commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v6.0.0",
       "php": "8.2",
-      "commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "commit": "0aee13d9eddc5b0c4cc33c92d30b7ff4442477cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (46 tests, 231 assertions)"
+      "summary": "OK (46 tests, 231 assertions)",
+      "tested_commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v6.0.0",
       "php": "8.3",
-      "commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "commit": "0aee13d9eddc5b0c4cc33c92d30b7ff4442477cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (46 tests, 231 assertions)"
+      "summary": "OK (46 tests, 231 assertions)",
+      "tested_commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v6.0.0",
       "php": "8.4",
-      "commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "commit": "0aee13d9eddc5b0c4cc33c92d30b7ff4442477cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (46 tests, 231 assertions)"
+      "summary": "OK (46 tests, 231 assertions)",
+      "tested_commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v6.0.0",
       "php": "8.5",
-      "commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "commit": "0aee13d9eddc5b0c4cc33c92d30b7ff4442477cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (46 tests, 231 assertions)"
+      "summary": "OK (46 tests, 231 assertions)",
+      "tested_commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v6.0.0",
       "php": "8.6",
-      "commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "commit": "0aee13d9eddc5b0c4cc33c92d30b7ff4442477cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (46 tests, 231 assertions)"
+      "summary": "OK (46 tests, 231 assertions)",
+      "tested_commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v7.0.0",
       "php": "7.3",
-      "commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "commit": "5b083b5f679f00a3506603f33b0206d7f94bf6cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (48 tests, 237 assertions)"
+      "summary": "OK (48 tests, 237 assertions)",
+      "tested_commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v7.0.0",
       "php": "7.4",
-      "commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "commit": "5b083b5f679f00a3506603f33b0206d7f94bf6cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (48 tests, 237 assertions)"
+      "summary": "OK (48 tests, 237 assertions)",
+      "tested_commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v7.0.0",
       "php": "8.0",
-      "commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "commit": "5b083b5f679f00a3506603f33b0206d7f94bf6cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (48 tests, 237 assertions)"
+      "summary": "OK (48 tests, 237 assertions)",
+      "tested_commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v7.0.0",
       "php": "8.1",
-      "commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "commit": "5b083b5f679f00a3506603f33b0206d7f94bf6cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (48 tests, 237 assertions)"
+      "summary": "OK (48 tests, 237 assertions)",
+      "tested_commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v7.0.0",
       "php": "8.2",
-      "commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "commit": "5b083b5f679f00a3506603f33b0206d7f94bf6cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (48 tests, 237 assertions)"
+      "summary": "OK (48 tests, 237 assertions)",
+      "tested_commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v7.0.0",
       "php": "8.3",
-      "commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "commit": "5b083b5f679f00a3506603f33b0206d7f94bf6cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (48 tests, 237 assertions)"
+      "summary": "OK (48 tests, 237 assertions)",
+      "tested_commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v7.0.0",
       "php": "8.4",
-      "commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "commit": "5b083b5f679f00a3506603f33b0206d7f94bf6cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (48 tests, 237 assertions)"
+      "summary": "OK (48 tests, 237 assertions)",
+      "tested_commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v7.0.0",
       "php": "8.5",
-      "commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "commit": "5b083b5f679f00a3506603f33b0206d7f94bf6cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (48 tests, 237 assertions)"
+      "summary": "OK (48 tests, 237 assertions)",
+      "tested_commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v7.0.0",
       "php": "8.6",
-      "commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "commit": "5b083b5f679f00a3506603f33b0206d7f94bf6cb",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (48 tests, 237 assertions)"
+      "summary": "OK (48 tests, 237 assertions)",
+      "tested_commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v8.0.0",
       "php": "7.4",
-      "commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "commit": "bf39502149ba3f1dffe6b0a9ee00a81d734a1f94",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (48 tests, 237 assertions)"
+      "summary": "OK (48 tests, 237 assertions)",
+      "tested_commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v8.0.0",
       "php": "8.0",
-      "commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "commit": "bf39502149ba3f1dffe6b0a9ee00a81d734a1f94",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (48 tests, 237 assertions)"
+      "summary": "OK (48 tests, 237 assertions)",
+      "tested_commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v8.0.0",
       "php": "8.1",
-      "commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "commit": "bf39502149ba3f1dffe6b0a9ee00a81d734a1f94",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (48 tests, 237 assertions)"
+      "summary": "OK (48 tests, 237 assertions)",
+      "tested_commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v8.0.0",
       "php": "8.2",
-      "commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "commit": "bf39502149ba3f1dffe6b0a9ee00a81d734a1f94",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (48 tests, 237 assertions)"
+      "summary": "OK (48 tests, 237 assertions)",
+      "tested_commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v8.0.0",
       "php": "8.3",
-      "commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "commit": "bf39502149ba3f1dffe6b0a9ee00a81d734a1f94",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (48 tests, 237 assertions)"
+      "summary": "OK (48 tests, 237 assertions)",
+      "tested_commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v8.0.0",
       "php": "8.4",
-      "commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "commit": "bf39502149ba3f1dffe6b0a9ee00a81d734a1f94",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (48 tests, 237 assertions)"
+      "summary": "OK (48 tests, 237 assertions)",
+      "tested_commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v8.0.0",
       "php": "8.5",
-      "commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "commit": "bf39502149ba3f1dffe6b0a9ee00a81d734a1f94",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (48 tests, 237 assertions)"
+      "summary": "OK (48 tests, 237 assertions)",
+      "tested_commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v8.0.0",
       "php": "8.6",
-      "commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "commit": "bf39502149ba3f1dffe6b0a9ee00a81d734a1f94",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (48 tests, 237 assertions)"
+      "summary": "OK (48 tests, 237 assertions)",
+      "tested_commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v9.0.0",
       "php": "8.0",
-      "commit": "279d98864f69b9b12beaab41620f6a54ac0a4298",
+      "commit": "3eabc19ba8e57943dd4114ad4537a4aa89ed1694",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (49 tests, 241 assertions)"
+      "summary": "OK (49 tests, 241 assertions)",
+      "tested_commit": "279d98864f69b9b12beaab41620f6a54ac0a4298",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v9.0.0",
       "php": "8.1",
-      "commit": "279d98864f69b9b12beaab41620f6a54ac0a4298",
+      "commit": "3eabc19ba8e57943dd4114ad4537a4aa89ed1694",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (49 tests, 241 assertions)"
+      "summary": "OK (49 tests, 241 assertions)",
+      "tested_commit": "279d98864f69b9b12beaab41620f6a54ac0a4298",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v9.0.0",
       "php": "8.2",
-      "commit": "279d98864f69b9b12beaab41620f6a54ac0a4298",
+      "commit": "3eabc19ba8e57943dd4114ad4537a4aa89ed1694",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (49 tests, 241 assertions)"
+      "summary": "OK (49 tests, 241 assertions)",
+      "tested_commit": "279d98864f69b9b12beaab41620f6a54ac0a4298",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v9.0.0",
       "php": "8.3",
-      "commit": "279d98864f69b9b12beaab41620f6a54ac0a4298",
+      "commit": "3eabc19ba8e57943dd4114ad4537a4aa89ed1694",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (49 tests, 241 assertions)"
+      "summary": "OK (49 tests, 241 assertions)",
+      "tested_commit": "279d98864f69b9b12beaab41620f6a54ac0a4298",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v9.0.0",
       "php": "8.4",
-      "commit": "279d98864f69b9b12beaab41620f6a54ac0a4298",
+      "commit": "3eabc19ba8e57943dd4114ad4537a4aa89ed1694",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (49 tests, 241 assertions)"
+      "summary": "OK (49 tests, 241 assertions)",
+      "tested_commit": "279d98864f69b9b12beaab41620f6a54ac0a4298",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v9.0.0",
       "php": "8.5",
-      "commit": "279d98864f69b9b12beaab41620f6a54ac0a4298",
+      "commit": "3eabc19ba8e57943dd4114ad4537a4aa89ed1694",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (49 tests, 241 assertions)"
+      "summary": "OK (49 tests, 241 assertions)",
+      "tested_commit": "279d98864f69b9b12beaab41620f6a54ac0a4298",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v9.0.0",
       "php": "8.6",
-      "commit": "279d98864f69b9b12beaab41620f6a54ac0a4298",
+      "commit": "3eabc19ba8e57943dd4114ad4537a4aa89ed1694",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (49 tests, 241 assertions)"
+      "summary": "OK (49 tests, 241 assertions)",
+      "tested_commit": "279d98864f69b9b12beaab41620f6a54ac0a4298",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v10.0.0",
       "php": "8.1",
-      "commit": "b9fd54b3fd3ea3071580c8a61a49c717fea19dd9",
+      "commit": "5e578b3fef62c2f61290071ef263e8f9b3726536",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (52 tests, 273 assertions)"
+      "summary": "OK (52 tests, 273 assertions)",
+      "tested_commit": "b9fd54b3fd3ea3071580c8a61a49c717fea19dd9",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v10.0.0",
       "php": "8.2",
-      "commit": "b9fd54b3fd3ea3071580c8a61a49c717fea19dd9",
+      "commit": "5e578b3fef62c2f61290071ef263e8f9b3726536",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (52 tests, 273 assertions)"
+      "summary": "OK (52 tests, 273 assertions)",
+      "tested_commit": "b9fd54b3fd3ea3071580c8a61a49c717fea19dd9",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v10.0.0",
       "php": "8.3",
-      "commit": "b9fd54b3fd3ea3071580c8a61a49c717fea19dd9",
+      "commit": "5e578b3fef62c2f61290071ef263e8f9b3726536",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (52 tests, 273 assertions)"
+      "summary": "OK (52 tests, 273 assertions)",
+      "tested_commit": "b9fd54b3fd3ea3071580c8a61a49c717fea19dd9",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v10.0.0",
       "php": "8.4",
-      "commit": "b9fd54b3fd3ea3071580c8a61a49c717fea19dd9",
+      "commit": "5e578b3fef62c2f61290071ef263e8f9b3726536",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (52 tests, 273 assertions)"
+      "summary": "OK (52 tests, 273 assertions)",
+      "tested_commit": "b9fd54b3fd3ea3071580c8a61a49c717fea19dd9",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v10.0.0",
       "php": "8.5",
-      "commit": "b9fd54b3fd3ea3071580c8a61a49c717fea19dd9",
+      "commit": "5e578b3fef62c2f61290071ef263e8f9b3726536",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (52 tests, 273 assertions)"
+      "summary": "OK (52 tests, 273 assertions)",
+      "tested_commit": "b9fd54b3fd3ea3071580c8a61a49c717fea19dd9",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v10.0.0",
       "php": "8.6",
-      "commit": "b9fd54b3fd3ea3071580c8a61a49c717fea19dd9",
+      "commit": "5e578b3fef62c2f61290071ef263e8f9b3726536",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (52 tests, 273 assertions)"
+      "summary": "OK (52 tests, 273 assertions)",
+      "tested_commit": "b9fd54b3fd3ea3071580c8a61a49c717fea19dd9",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v11.0.0",
       "php": "8.2",
-      "commit": "7f138e80bfddbba81bcdcebc08b1775be542655e",
+      "commit": "8e91db49346168e5644efe91de20b9345227d196",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (53 tests, 276 assertions)"
+      "summary": "OK (53 tests, 276 assertions)",
+      "tested_commit": "7f138e80bfddbba81bcdcebc08b1775be542655e",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v11.0.0",
       "php": "8.3",
-      "commit": "7f138e80bfddbba81bcdcebc08b1775be542655e",
+      "commit": "8e91db49346168e5644efe91de20b9345227d196",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (53 tests, 276 assertions)"
+      "summary": "OK (53 tests, 276 assertions)",
+      "tested_commit": "7f138e80bfddbba81bcdcebc08b1775be542655e",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v11.0.0",
       "php": "8.4",
-      "commit": "7f138e80bfddbba81bcdcebc08b1775be542655e",
+      "commit": "8e91db49346168e5644efe91de20b9345227d196",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (53 tests, 276 assertions)"
+      "summary": "OK (53 tests, 276 assertions)",
+      "tested_commit": "7f138e80bfddbba81bcdcebc08b1775be542655e",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v11.0.0",
       "php": "8.5",
-      "commit": "7f138e80bfddbba81bcdcebc08b1775be542655e",
+      "commit": "8e91db49346168e5644efe91de20b9345227d196",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (53 tests, 276 assertions)"
+      "summary": "OK (53 tests, 276 assertions)",
+      "tested_commit": "7f138e80bfddbba81bcdcebc08b1775be542655e",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v11.0.0",
       "php": "8.6",
-      "commit": "7f138e80bfddbba81bcdcebc08b1775be542655e",
+      "commit": "8e91db49346168e5644efe91de20b9345227d196",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (53 tests, 276 assertions)"
+      "summary": "OK (53 tests, 276 assertions)",
+      "tested_commit": "7f138e80bfddbba81bcdcebc08b1775be542655e",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v12.0.0",
       "php": "8.3",
-      "commit": "4d3eebe9aba07199d68bc706f7d86f8b14eb2966",
+      "commit": "7be01e711744267d9e49ad52c9058a6e2cfcb56d",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (53 tests, 276 assertions)"
+      "summary": "OK (53 tests, 276 assertions)",
+      "tested_commit": "4d3eebe9aba07199d68bc706f7d86f8b14eb2966",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v12.0.0",
       "php": "8.4",
-      "commit": "4d3eebe9aba07199d68bc706f7d86f8b14eb2966",
+      "commit": "7be01e711744267d9e49ad52c9058a6e2cfcb56d",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (53 tests, 276 assertions)"
+      "summary": "OK (53 tests, 276 assertions)",
+      "tested_commit": "4d3eebe9aba07199d68bc706f7d86f8b14eb2966",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v12.0.0",
       "php": "8.5",
-      "commit": "4d3eebe9aba07199d68bc706f7d86f8b14eb2966",
+      "commit": "7be01e711744267d9e49ad52c9058a6e2cfcb56d",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (53 tests, 276 assertions)"
+      "summary": "OK (53 tests, 276 assertions)",
+      "tested_commit": "4d3eebe9aba07199d68bc706f7d86f8b14eb2966",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v12.0.0",
       "php": "8.6",
-      "commit": "4d3eebe9aba07199d68bc706f7d86f8b14eb2966",
+      "commit": "7be01e711744267d9e49ad52c9058a6e2cfcb56d",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (53 tests, 276 assertions)"
+      "summary": "OK (53 tests, 276 assertions)",
+      "tested_commit": "4d3eebe9aba07199d68bc706f7d86f8b14eb2966",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v13.0.0",
       "php": "8.4",
-      "commit": "eec652d944d9cbfe8e04366d05257479af5b574a",
+      "commit": "f27936de0af79d1cf41407b70a74f582147b6d68",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (55 tests, 284 assertions)"
+      "summary": "OK (55 tests, 284 assertions)",
+      "tested_commit": "eec652d944d9cbfe8e04366d05257479af5b574a",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v13.0.0",
       "php": "8.5",
-      "commit": "eec652d944d9cbfe8e04366d05257479af5b574a",
+      "commit": "f27936de0af79d1cf41407b70a74f582147b6d68",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (55 tests, 284 assertions)"
+      "summary": "OK (55 tests, 284 assertions)",
+      "tested_commit": "eec652d944d9cbfe8e04366d05257479af5b574a",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v13.0.0",
       "php": "8.6",
-      "commit": "eec652d944d9cbfe8e04366d05257479af5b574a",
+      "commit": "f27936de0af79d1cf41407b70a74f582147b6d68",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (55 tests, 284 assertions)"
+      "summary": "OK (55 tests, 284 assertions)",
+      "tested_commit": "eec652d944d9cbfe8e04366d05257479af5b574a",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v14.0.0",
       "php": "8.5",
-      "commit": "9dc463314340e91890fd92afbb0dcd4d2928cd88",
+      "commit": "f22c52a7f5bdb0016ba75dacbe6ad58b51e1b855",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (56 tests, 287 assertions)"
+      "summary": "OK (56 tests, 287 assertions)",
+      "tested_commit": "9dc463314340e91890fd92afbb0dcd4d2928cd88",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v14.0.0",
       "php": "8.6",
-      "commit": "9dc463314340e91890fd92afbb0dcd4d2928cd88",
+      "commit": "f22c52a7f5bdb0016ba75dacbe6ad58b51e1b855",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (56 tests, 287 assertions)"
+      "summary": "OK (56 tests, 287 assertions)",
+      "tested_commit": "9dc463314340e91890fd92afbb0dcd4d2928cd88",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v15.0.0",
       "php": "8.6",
-      "commit": "616eba189ddfb249065f9af5b5a5cf3ef271aa94",
+      "commit": "7755a844b79098a0f1304b5341dbc26115f7ea3e",
       "exit_code": 0,
       "passed": true,
-      "summary": "OK (58 tests, 294 assertions)"
+      "summary": "OK (58 tests, 294 assertions)",
+      "tested_commit": "616eba189ddfb249065f9af5b5a5cf3ef271aa94",
+      "identical_source_tests_workflow": true
     }
   ],
   "integration": [
@@ -967,91 +1207,136 @@
       "tag": "v1.0.0",
       "php": "5.4",
       "exit_code": 0,
-      "passed": true
+      "passed": true,
+      "tested_commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v2.0.0",
       "php": "5.5",
       "exit_code": 0,
-      "passed": true
+      "passed": true,
+      "tested_commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "commit": "4ec9bb11c75c7c670dbd2b1726e80027d332cd46",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v3.0.0",
       "php": "5.6",
       "exit_code": 0,
-      "passed": true
+      "passed": true,
+      "tested_commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "commit": "7ee9602cb707ea05811289885747a81b51950f11",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v4.0.0",
       "php": "7.0",
       "exit_code": 0,
-      "passed": true
+      "passed": true,
+      "tested_commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "commit": "eeae185dd4de6e0d0d2cbbca318e41ea0f15bd8d",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v5.0.0",
       "php": "7.1",
       "exit_code": 0,
-      "passed": true
+      "passed": true,
+      "tested_commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "commit": "719e4df6677908a3efd5cf688b5ba691a06c9ff5",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v6.0.0",
       "php": "7.2",
       "exit_code": 0,
-      "passed": true
+      "passed": true,
+      "tested_commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "commit": "0aee13d9eddc5b0c4cc33c92d30b7ff4442477cb",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v7.0.0",
       "php": "7.3",
       "exit_code": 0,
-      "passed": true
+      "passed": true,
+      "tested_commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "commit": "5b083b5f679f00a3506603f33b0206d7f94bf6cb",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v8.0.0",
       "php": "7.4",
       "exit_code": 0,
-      "passed": true
+      "passed": true,
+      "tested_commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "commit": "bf39502149ba3f1dffe6b0a9ee00a81d734a1f94",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v9.0.0",
       "php": "8.0",
       "exit_code": 0,
-      "passed": true
+      "passed": true,
+      "tested_commit": "279d98864f69b9b12beaab41620f6a54ac0a4298",
+      "commit": "3eabc19ba8e57943dd4114ad4537a4aa89ed1694",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v10.0.0",
       "php": "8.1",
       "exit_code": 0,
-      "passed": true
+      "passed": true,
+      "tested_commit": "b9fd54b3fd3ea3071580c8a61a49c717fea19dd9",
+      "commit": "5e578b3fef62c2f61290071ef263e8f9b3726536",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v11.0.0",
       "php": "8.2",
       "exit_code": 0,
-      "passed": true
+      "passed": true,
+      "tested_commit": "7f138e80bfddbba81bcdcebc08b1775be542655e",
+      "commit": "8e91db49346168e5644efe91de20b9345227d196",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v12.0.0",
       "php": "8.3",
       "exit_code": 0,
-      "passed": true
+      "passed": true,
+      "tested_commit": "4d3eebe9aba07199d68bc706f7d86f8b14eb2966",
+      "commit": "7be01e711744267d9e49ad52c9058a6e2cfcb56d",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v13.0.0",
       "php": "8.4",
       "exit_code": 0,
-      "passed": true
+      "passed": true,
+      "tested_commit": "eec652d944d9cbfe8e04366d05257479af5b574a",
+      "commit": "f27936de0af79d1cf41407b70a74f582147b6d68",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v14.0.0",
       "php": "8.5",
       "exit_code": 0,
-      "passed": true
+      "passed": true,
+      "tested_commit": "9dc463314340e91890fd92afbb0dcd4d2928cd88",
+      "commit": "f22c52a7f5bdb0016ba75dacbe6ad58b51e1b855",
+      "identical_source_tests_workflow": true
     },
     {
       "tag": "v15.0.0",
       "php": "8.6",
       "exit_code": 0,
-      "passed": true
+      "passed": true,
+      "tested_commit": "616eba189ddfb249065f9af5b5a5cf3ef271aa94",
+      "commit": "7755a844b79098a0f1304b5341dbc26115f7ea3e",
+      "identical_source_tests_workflow": true
     }
   ],
   "composer": [
@@ -1059,126 +1344,126 @@
       "case": "php-5.4",
       "php": "5.4",
       "selected": "v1.0.0",
-      "commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
       "passed": true
     },
     {
       "case": "php-5.5",
       "php": "5.5",
       "selected": "v2.0.0",
-      "commit": "4a5f7837445c73880253e6a918c1e061e5d28cc6",
+      "commit": "4ec9bb11c75c7c670dbd2b1726e80027d332cd46",
       "passed": true
     },
     {
       "case": "php-5.6",
       "php": "5.6",
       "selected": "v3.0.0",
-      "commit": "3ebb836ff9ef62c4736abe21d92174fddce09041",
+      "commit": "7ee9602cb707ea05811289885747a81b51950f11",
       "passed": true
     },
     {
       "case": "php-7.0",
       "php": "7.0",
       "selected": "v4.0.0",
-      "commit": "97a21cfb8572efb899b5d19d366656ee9d40abeb",
+      "commit": "eeae185dd4de6e0d0d2cbbca318e41ea0f15bd8d",
       "passed": true
     },
     {
       "case": "php-7.1",
       "php": "7.1",
       "selected": "v5.0.0",
-      "commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "commit": "719e4df6677908a3efd5cf688b5ba691a06c9ff5",
       "passed": true
     },
     {
       "case": "php-7.2",
       "php": "7.2",
       "selected": "v6.0.0",
-      "commit": "d4de4e68f1189977ef25deb06b32a92bbcd1ccb7",
+      "commit": "0aee13d9eddc5b0c4cc33c92d30b7ff4442477cb",
       "passed": true
     },
     {
       "case": "php-7.3",
       "php": "7.3",
       "selected": "v7.0.0",
-      "commit": "9873a8c4dc316890f911a0fe4ff9ca73da74a1d8",
+      "commit": "5b083b5f679f00a3506603f33b0206d7f94bf6cb",
       "passed": true
     },
     {
       "case": "php-7.4",
       "php": "7.4",
       "selected": "v8.0.0",
-      "commit": "ab9953ffea3c12fe15f5739273e9c56ea1f3b5c9",
+      "commit": "bf39502149ba3f1dffe6b0a9ee00a81d734a1f94",
       "passed": true
     },
     {
       "case": "php-8.0",
       "php": "8.0",
       "selected": "v9.0.0",
-      "commit": "279d98864f69b9b12beaab41620f6a54ac0a4298",
+      "commit": "3eabc19ba8e57943dd4114ad4537a4aa89ed1694",
       "passed": true
     },
     {
       "case": "php-8.1",
       "php": "8.1",
       "selected": "v10.0.0",
-      "commit": "b9fd54b3fd3ea3071580c8a61a49c717fea19dd9",
+      "commit": "5e578b3fef62c2f61290071ef263e8f9b3726536",
       "passed": true
     },
     {
       "case": "php-8.2",
       "php": "8.2",
       "selected": "v11.0.0",
-      "commit": "7f138e80bfddbba81bcdcebc08b1775be542655e",
+      "commit": "8e91db49346168e5644efe91de20b9345227d196",
       "passed": true
     },
     {
       "case": "php-8.3",
       "php": "8.3",
       "selected": "v12.0.0",
-      "commit": "4d3eebe9aba07199d68bc706f7d86f8b14eb2966",
+      "commit": "7be01e711744267d9e49ad52c9058a6e2cfcb56d",
       "passed": true
     },
     {
       "case": "php-8.4",
       "php": "8.4",
       "selected": "v13.0.0",
-      "commit": "eec652d944d9cbfe8e04366d05257479af5b574a",
+      "commit": "f27936de0af79d1cf41407b70a74f582147b6d68",
       "passed": true
     },
     {
       "case": "php-8.5",
       "php": "8.5",
       "selected": "v14.0.0",
-      "commit": "9dc463314340e91890fd92afbb0dcd4d2928cd88",
+      "commit": "f22c52a7f5bdb0016ba75dacbe6ad58b51e1b855",
       "passed": true
     },
     {
       "case": "php-8.6",
       "php": "8.6",
       "selected": "v15.0.0",
-      "commit": "616eba189ddfb249065f9af5b5a5cf3ef271aa94",
+      "commit": "7755a844b79098a0f1304b5341dbc26115f7ea3e",
       "passed": true
     },
     {
       "case": "pinned-baseline",
       "php": "8.6",
       "selected": "v1.0.0",
-      "commit": "39b780211af4272b25e26f2affc8aeb2ace01c86",
+      "commit": "92a17ee61897a00577cc8c2fbad61b39422035da",
       "passed": true
     },
     {
       "case": "two-lines",
       "php": "8.6",
       "selected": "v15.0.0",
-      "commit": "616eba189ddfb249065f9af5b5a5cf3ef271aa94",
+      "commit": "7755a844b79098a0f1304b5341dbc26115f7ea3e",
       "passed": true
     },
     {
       "case": "transitive-constraint",
       "php": "8.6",
       "selected": "v5.0.0",
-      "commit": "4d1dfd0f92c15ac83f4072b3bd32c5a87883f1b0",
+      "commit": "719e4df6677908a3efd5cf688b5ba691a06c9ff5",
       "passed": true
     },
     {
@@ -1201,5 +1486,7 @@
     }
   ],
   "mutation_check": "An isolated single-write mutant failed the deterministic short-write regression; production source was not mutated.",
-  "review": "All critical and important findings fixed and retested; see review-decisions.md."
+  "review": "All critical and important findings fixed and retested; see review-decisions.md.",
+  "license_check": "Every MIT tag retains byte-identical src, tests and workflow trees from its tested code snapshot; only LICENSE, composer license, README and CHANGELOG differ.",
+  "mit_archive_check": "All 15 git archive outputs contain the exact MIT LICENSE and declare MIT in composer.json."
 }
