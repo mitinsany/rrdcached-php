@@ -124,6 +124,7 @@ class StreamTransportTest extends TestCase
         foreach ([0, 2] as $limit) {
             PartialStream::$limit = $limit;
             PartialStream::$written = '';
+            PartialStream::$calls = 0;
             $transport = new StreamTransport('tcp://localhost:1234');
             $stream = fopen('rrdtest://test', 'r+');
             $property = new \ReflectionProperty('RrdCached\\StreamTransport', 'stream');
