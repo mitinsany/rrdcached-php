@@ -30,6 +30,26 @@ class Command
         return $this->name;
     }
 
+    public static function update($filename, array $samples)
+    {
+        if (!$samples) { throw new \InvalidArgumentException('At least one update sample is required'); }
+        $value = '(?:U|[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)';
+        foreach ($samples as $sample) {
+            if (!is_string($sample) || !preg_match('/\A[0-9]+:'.$value.'(?::'.$value.')*\z/D', $sample)) {
+                throw new \InvalidArgumentException('Expected absolute-timestamp:value[:value] samples');
+            }
+        }
+        return new self('UPDATE', array_merge([$filename], array_values($samples)));
+    }
+
+    /** Creation is deliberately non-overwriting. */
+    public static function create($filename, array $options)
+    {
+        if (!$options) { throw new \InvalidArgumentException('CREATE options are required'); }
+        if (!in_array('-O', $options, true)) { array_unshift($options, '-O'); }
+        return new self('CREATE', array_merge([$filename], array_values($options)));
+    }
+
     public function toWire()
     {
         $tokens = [$this->name];
