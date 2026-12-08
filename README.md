@@ -120,3 +120,8 @@ You can supply a PHPUnit PHAR path and `tcp` / `unix` / `both` as runner argumen
 GitHub Actions tests every declared PHP minor, dependency bounds and real-daemon
 integration at the compatibility endpoints. PHPUnit is a development dependency
 and its compatible version is resolved for the selected runtime.
+
+## License
+
+The refactored releases are available under the [MIT License](LICENSE).
+Historical commits retain the license recorded in their own snapshots.
