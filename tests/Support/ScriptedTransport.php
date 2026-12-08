@@ -8,6 +8,7 @@ use RrdCached\TransportInterface;
 class ScriptedTransport implements TransportInterface
 {
     public $writes = [];
+    public $errorOnWrite = false;
     public $lines;
     private $connected = false;
 
@@ -18,6 +19,7 @@ class ScriptedTransport implements TransportInterface
     public function writeAll($bytes)
     {
         if (!$this->connected) { throw new TransportException('Not connected'); }
+        if ($this->errorOnWrite) { $this->writes[] = substr($bytes, 0, 2); throw new \Error('partial write'); }
         $this->writes[] = $bytes;
     }
     public function readLine()

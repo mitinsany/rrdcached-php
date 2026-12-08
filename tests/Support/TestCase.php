@@ -11,6 +11,9 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
         } catch (\Exception $e) {
             $this->assertInstanceOf($class, $e);
             return $e;
+        } catch (\Throwable $e) {
+            $this->assertInstanceOf($class, $e);
+            return $e;
         }
         $this->fail('Expected exception '.$class);
     }

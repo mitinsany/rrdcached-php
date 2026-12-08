@@ -92,7 +92,14 @@ class Client
             $response = $this->reader->read([$this->transport, 'readLine']);
             if (!$response->isSuccess()) { throw new ServerException(new Command('BATCH'), $response); }
             $errors = [];
+            $continuationFor = null;
             foreach ($response->getLines() as $line) {
+                if ($line === 'Did you pass -R to the daemon?' && $continuationFor !== null) {
+                    $errors[$continuationFor]['message'] .= "\n".$line;
+                    $continuationFor = null;
+                    continue;
+                }
+                $continuationFor = null;
                 if (!preg_match('/\A([1-9][0-9]{0,8}) +(.+)\z/D', $line, $match)) {
                     throw new ProtocolException('Invalid BATCH error');
                 }
@@ -101,9 +108,15 @@ class Client
                     throw new ProtocolException('Invalid or duplicate BATCH command number');
                 }
                 $errors[$number] = ['command' => $commands[$number - 1], 'message' => $match[2]];
+                if (strpos($match[2], 'No permission to recursively create:') === 0) {
+                    $continuationFor = $number;
+                }
             }
             return new BatchResult($errors);
         } catch (\Exception $e) {
+            $this->close();
+            throw $e;
+        } catch (\Throwable $e) {
             $this->close();
             throw $e;
         }
@@ -114,6 +127,9 @@ class Client
         try {
             $this->transport->writeAll("QUIT\n");
         } catch (\Exception $e) {
+            $this->close();
+            throw $e;
+        } catch (\Throwable $e) {
             $this->close();
             throw $e;
         }
@@ -128,8 +144,14 @@ class Client
         } catch (\Exception $e) {
             $this->close();
             throw $e;
+        } catch (\Throwable $e) {
+            $this->close();
+            throw $e;
         }
-        if (!$response->isSuccess()) { throw new ServerException($command, $response); }
+        if (!$response->isSuccess()) {
+            if (strpos($response->getMessage(), 'No permission to recursively create:') === 0) { $this->close(); }
+            throw new ServerException($command, $response);
+        }
         return $response;
     }
 }

@@ -85,4 +85,70 @@ class DaemonTest extends TestCase
         $client->forget($file);
         $client->close();
     }
+
+    public function testRawBatchCreateCannotOverwriteExistingRrd()
+    {
+        $client = $this->client();
+        $file = 'protected-'.uniqid().'.rrd';
+        $client->createAndUpdate($file, $this->options(), ['1699999860:42']);
+        $client->flush($file);
+        $options = ['-b', '1699999800', '-s', '60', 'DS:replacement:GAUGE:600:U:U', 'RRA:AVERAGE:0.5:1:60'];
+        $batch = new Batch();
+        $batch->add(new Command('CREATE', array_merge([$file], $options)));
+        $result = $client->executeBatch($batch);
+        $this->assertFalse($result->isSuccess());
+        $this->assertTrue(strpos(implode("\n", $client->info($file)->getLines()), 'ds[value]') !== false);
+        $client->close();
+    }
+
+
+    public function testNamedCreateOperandCannotOverwriteExistingRrd()
+    {
+        $client = $this->client();
+        $file = 'operand-'.uniqid().'.rrd';
+        $client->createAndUpdate($file, $this->options(), ['1699999860:42']);
+        $client->flush($file);
+        $directory = getenv('RRDCACHED_TEST_DIR');
+        $this->assertTrue(copy($directory.'/'.$file, $directory.'/-O'));
+        $options = ['-r', '-O', '-b', '1699999800', '-s', '60',
+            'DS:replacement:GAUGE:600:U:U', 'RRA:AVERAGE:0.5:1:60'];
+        $e = $this->assertThrows('RrdCached\\Exception\\ServerException', function () use ($client, $file, $options) {
+            $client->create($file, $options);
+        });
+        $this->assertTrue(stripos($e->getMessage(), 'exists') !== false);
+        $this->assertTrue(strpos(implode("\n", $client->info($file)->getLines()), 'ds[value]') !== false);
+        $client->close();
+    }
+
+
+    public function testRecursiveCreateRejectionInvalidatesAmbiguousConnection()
+    {
+        $client = $this->client();
+        $file = 'missing-parent-'.uniqid().'/metrics.rrd';
+        $options = $this->options();
+        $this->assertThrows('RrdCached\\Exception\\ServerException', function () use ($client, $file, $options) {
+            $client->create($file, $options);
+        });
+        $this->assertFalse($client->isConnected());
+        $this->assertThrows('RrdCached\\Exception\\TransportException', function () use ($client) { $client->stats(); });
+        $client->connect();
+        $this->assertTrue($client->stats()->isSuccess());
+        $client->close();
+    }
+
+
+    public function testRecursiveCreateBatchKeepsAllFailureIndexes()
+    {
+        $client = $this->client();
+        $batch = new Batch();
+        $batch->add(Command::create('missing-parent-'.uniqid().'/metrics.rrd', $this->options()));
+        $batch->add(Command::update('missing-'.uniqid().'.rrd', ['1699999860:1']));
+        $result = $client->executeBatch($batch);
+        $errors = $result->getErrors();
+        $this->assertSame([1, 2], array_keys($errors));
+        $this->assertTrue(strpos($errors[1]['message'], 'Did you pass -R') !== false);
+        $this->assertTrue($client->stats()->isSuccess());
+        $client->close();
+    }
+
 }
