@@ -39,8 +39,9 @@ recorded separately, not inferred from this baseline.
 
 The exact commits in [the release manifest](release-candidates.json) were extracted
 with `git archive`. All 15 Composer manifests declare the expected PHP minimum
-and omit `version`; all 15 workflows pass actionlint. Preparation changed workflow/tool installation, release documentation and a
-strengthened partial-write fixture, never library source. A mutation replacing
+and omit `version`; all 15 workflows pass actionlint. Preparation changed workflows, documentation and the short-write fixture; the
+subsequent review pass also corrected library source as recorded in
+[review decisions](review-decisions.md). All resulting snapshots were retested. A mutation replacing
 the write loop with a single write was confirmed to fail the fixture, proving
 that it exercises short fwrite returns rather than PHP wrapper-internal retries.
 
@@ -48,8 +49,8 @@ All **120** declared release/PHP pairs passed unit tests again against the
 immutable archive snapshots, with warnings treated as failures on modern runners.
 Each of the **15** minimum runtimes passed both TCP and Unix integration against
 an isolated daemon, with independent rrdtool checks of persisted timestamps.
-The latest implementation has **51 tests / 271 assertions** and **3 integration
-tests / 25 assertions per endpoint** when rrdtool runs in the same container.
+The latest implementation has **58 tests / 294 assertions** and **7 integration
+tests / 38 assertions per endpoint** when rrdtool runs in the same container.
 
 These are local archive checks. Final hosted workflow and Composer resolution
 results are appended when those executions complete.
@@ -65,5 +66,17 @@ major pin, two permitted lines, a transitive dependency pin, rejection of PHP
 to perform these checks.
 
 [Machine-readable results](release-validation.json) record exact commits, runtime
-pairs and selection results. PHPUnit 13.0.0 also passed the final 51/271 suite
+pairs and selection results. PHPUnit 13.0.0 also passed the final 58/294 suite
 with unexpected warnings treated as failures.
+
+## Independent review correction pass
+
+The native Error cleanup tests first failed against the original PHP 5.4 release
+on PHP 8.6; CREATE overwrite and recursive-create framing failures were reproduced
+against rrdcached 1.7.2. The aggregate binary-header test failed before the budget
+correction. Every affected candidate includes the fixes and passing regressions.
+The full 120-pair unit, 30-endpoint daemon and 21-case Composer audits were repeated
+against the exact reviewed commits now listed in the manifest.
+
+[Pre-correction family workflow](https://github.com/mitinsany/rrdcached-php/actions/runs/48099872715)
+passed for `cfaf3f3`; it does not certify the subsequent correction pass.

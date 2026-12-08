@@ -21,14 +21,20 @@ final readonly class Command
         if (!in_array(strtoupper($name), self::NAMES, true)) {
             throw new \InvalidArgumentException('Unsupported command name');
         }
+        $snapshot = [];
         foreach ($arguments as $argument) {
             if ((!is_string($argument) && !is_int($argument)) || (string) $argument === ''
                 || strpbrk((string) $argument, "\r\n\0") !== false) {
                 throw new \InvalidArgumentException('Arguments must be nonempty strings or integers without CR, LF or NUL');
             }
+            $snapshot[] = is_int($argument) ? (int) $argument : (string) $argument;
         }
         $this->name = strtoupper($name);
-        $this->arguments = $arguments;
+        if ($this->name === 'CREATE') {
+            if (!$snapshot) { throw new \InvalidArgumentException('CREATE requires a filename'); }
+            if (!isset($snapshot[1]) || $snapshot[1] !== '-O') { array_splice($snapshot, 1, 0, ['-O']); }
+        }
+        $this->arguments = $snapshot;
     }
 
     public function getName(): string
@@ -54,7 +60,6 @@ final readonly class Command
     {
         self::requireList($options, 'Create options');
         if (!$options) { throw new \InvalidArgumentException('CREATE options are required'); }
-        if (!in_array('-O', $options, true)) { array_unshift($options, '-O'); }
         return new self('CREATE', array_merge([$filename], $options));
     }
 

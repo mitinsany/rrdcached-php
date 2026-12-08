@@ -6,6 +6,12 @@ is used.
 
 ## [15.0.0] - 2026-12-08
 
+### Review fixes
+
+- Snapshot command arguments and enforce standalone CREATE -O before all option operands, including raw batches.
+- Accept named IPv6 scopes; handle the daemon recursive-create hint without desynchronizing following responses.
+- Bound the complete FETCHBIN wire response, including metadata, descriptors, values and terminators, to 64 MiB.
+
 ### Changed
 
 Accept native PHP 8.6 Time\\Duration timeouts alongside numeric seconds, preserving fractional values and rejecting negative, zero or oversized durations before I/O. Use explicit d</d> endian modifiers for FETCHBIN doubles, verified against raw byte fixtures and a real daemon.

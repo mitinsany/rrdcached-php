@@ -120,11 +120,11 @@
 
 **Files:** affected source/tests, Composer/CI, `CHANGELOG.md`, migrations and release notes.
 
-- [ ] 8.4: evaluate property hooks/asymmetric visibility against actual objects and readonly constraints. Apply Deprecated only if transitional APIs exist; evaluate native array predicates for actual result checks. Test each selected behavior before changing it and document rejected candidates.
-- [ ] 8.5: test ignored batch results versus deliberate handling, then add NoDiscard to the appropriate operation. Audit existing callback, clone and endpoint code before deciding whether pipe/clone/URI changes improve it; preserve Unix/IPv6 endpoint behavior.
-- [ ] 8.6: inspect signatures and real behavior of stream diagnostics and Time\Duration; add tests for stale/new errors and finite positive fractional timeouts before adoption. Review binary endian changes only if FETCHBIN exists. Do not replace configurable readonly values with defaults that already count as initialization.
-- [ ] At each applied stage run the remaining supported PHP matrix and TCP/Unix integration; update changelog with actual language adoption, code diff, breaking changes and migration examples, then commit separately.
-- [ ] Request independent whole-branch review, resolve findings through failing regressions where appropriate, and rerun affected checks. Verify clean installs, package archives, declared PHP constraints and Composer's selection using local VCS fixtures for proposed release points.
+- [x] 8.4: evaluate property hooks/asymmetric visibility against actual objects and readonly constraints. Apply Deprecated only if transitional APIs exist; evaluate native array predicates for actual result checks. Test each selected behavior before changing it and document rejected candidates.
+- [x] 8.5: test ignored batch results versus deliberate handling, then add NoDiscard to the appropriate operation. Audit existing callback, clone and endpoint code before deciding whether pipe/clone/URI changes improve it; preserve Unix/IPv6 endpoint behavior.
+- [x] 8.6: inspect signatures and real behavior of stream diagnostics and Time\Duration; add tests for stale/new errors and finite positive fractional timeouts before adoption. Review binary endian changes only if FETCHBIN exists. Do not replace configurable readonly values with defaults that already count as initialization.
+- [x] At each applied stage run the remaining supported PHP matrix and TCP/Unix integration; update changelog with actual language adoption, code diff, breaking changes and migration examples, then commit separately.
+- [x] Request independent whole-branch review, resolve findings through failing regressions where appropriate, and rerun affected checks. Verify clean installs, package archives, declared PHP constraints and Composer's selection using local VCS fixtures for proposed release points.
 - [ ] Present exact proposed tags/commits and completed validation for review before publishing stable releases. Publish only authorized reviewed tags; verify remote tags and release metadata, and report any remaining checks honestly.
 
 ## Plan self-review

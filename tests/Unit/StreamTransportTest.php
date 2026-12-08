@@ -103,6 +103,14 @@ class StreamTransportTest extends TestCase
         }
     }
 
+    public function testNamedAndNumericIpv6ScopesAreValidEndpointForms()
+    {
+        foreach (['tcp://[fe80::1%eth0]:42217', 'tcp://[fe80::1%2]:42217', 'tcp://[::1]:42217'] as $endpoint) {
+            $transport = new StreamTransport($endpoint);
+            $this->assertFalse($transport->isConnected());
+        }
+    }
+
     public function testConnectionFailureIsContextualAndDoesNotReplaceErrorHandler()
     {
         $handler = function () { return false; };
@@ -146,15 +154,18 @@ class StreamTransportTest extends TestCase
     {
         require_once dirname(__DIR__).'/Support/PartialStream.php';
         stream_wrapper_register('rrdthrow', 'RrdCached\\Tests\\PartialStream');
-        PartialStream::$throw = true;
-        foreach (['writeAll', 'readLine'] as $operation) {
-            $transport = new StreamTransport('tcp://localhost:1234');
-            $property = new \ReflectionProperty('RrdCached\\StreamTransport', 'stream');
-            if (PHP_VERSION_ID < 80100) { $property->setAccessible(true); }
-            $property->setValue($transport, fopen('rrdthrow://test', 'r+'));
-            $e = $this->assertThrows('RuntimeException', function () use ($transport, $operation) { $transport->$operation('x'); });
-            $this->assertSame('I/O callback failed', $e->getMessage());
-            $this->assertFalse($transport->isConnected());
+        $failures = class_exists('Error') ? [true, 'error'] : [true];
+        foreach ($failures as $failure) {
+            PartialStream::$throw = $failure;
+            foreach (['writeAll', 'readLine'] as $operation) {
+                $transport = new StreamTransport('tcp://localhost:1234');
+                $property = new \ReflectionProperty('RrdCached\\StreamTransport', 'stream');
+                if (PHP_VERSION_ID < 80100) { $property->setAccessible(true); }
+                $property->setValue($transport, fopen('rrdthrow://test', 'r+'));
+                $e = $this->assertThrows($failure === 'error' ? 'Error' : 'RuntimeException', function () use ($transport, $operation) { $transport->$operation('x'); });
+                $this->assertSame('I/O callback failed', $e->getMessage());
+                $this->assertFalse($transport->isConnected());
+            }
         }
         PartialStream::$throw = false;
         stream_wrapper_unregister('rrdthrow');
