@@ -1,7 +1,7 @@
 # rrdcached-php
 
 A synchronous TCP/Unix client for RRDCacheD with explicit errors and batches.
-This release targets PHP 7.1–8.6; earlier tagged majors retain older PHP support. Release preparation is in
+This release targets PHP 7.2–8.6; earlier tagged majors retain older PHP support. Release preparation is in
 progress; compatibility claims for a release are backed by its own CI results.
 
 ```php
@@ -90,9 +90,11 @@ no I/O; a batch can be reused explicitly and never leaves a global batch flag.
   `create()` / `createAndUpdate()`. Creation is non-overwriting and not recursive.
 - Replace `batchBegin()` / `batchCommit()` with a local Batch and executeBatch.
 - Direct socket access, write/parse internals and journal-only WROTE are removed.
-- FETCHBIN is deliberately excluded from the initial release: it requires
-  binary framing and endian handling, which the original line reader did not
-  implement. Use FETCH. Its potential reintroduction is assessed at PHP 7.2.
+- The old FETCHBIN string reader is replaced by `fetchBin()` with the same
+  arguments as `fetch()`. It validates binary framing/endian and returns Response;
+  `getDataSets()` maps source names to float arrays, including NaN for unknown
+  values. Limits: 4096 data sources and 1,000,000 decoded values per response.
+  Metadata/descriptor lines remain available through `getLines()`.
 
 See [the changelog](CHANGELOG.md), [PHP modernization roadmap](docs/php-language-roadmap.md)
 and [release procedure](docs/releases.md). The roadmap lists proposals separately

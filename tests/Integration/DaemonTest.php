@@ -38,6 +38,12 @@ class DaemonTest extends TestCase
         $fetch = $client->fetch($file, 'AVERAGE', 1699999800, 1700000040);
         $this->assertTrue(count($fetch->getLines()) > 0);
         $this->assertTrue(strpos(implode("\n", $fetch->getLines()), 'value') !== false);
+        $binary = $client->fetchBin($file, 'AVERAGE', 1699999800, 1700000040);
+        $data = $binary->getDataSets();
+        $this->assertTrue(isset($data['value']));
+        $this->assertTrue(count($data['value']) > 0);
+        $this->assertTrue(count(array_filter($data['value'], 'is_finite')) > 0);
+        // A subsequent text response must not consume leftover binary bytes.
         $this->assertTrue(count($client->stats()->getLines()) > 0);
         $client->queue();
         $client->help('UPDATE');

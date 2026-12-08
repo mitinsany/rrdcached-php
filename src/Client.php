@@ -65,19 +65,13 @@ class Client
 
     public function fetch(string $filename, string $consolidation = 'AVERAGE', ?int $start = null, ?int $end = null, array $dataSources = []): Response
     {
-        $functions = ['AVERAGE', 'MIN', 'MAX', 'LAST', 'HWPREDICT', 'MHWPREDICT',
-            'SEASONAL', 'DEVSEASONAL', 'DEVPREDICT', 'FAILURES'];
-        if (!is_string($consolidation) || !in_array($consolidation, $functions, true)) {
-            throw new \InvalidArgumentException('Invalid consolidation function');
-        }
-        if (($start !== null && !is_int($start)) || ($end !== null && !is_int($end))
-            || ($start === null && ($end !== null || $dataSources)) || ($end === null && $dataSources)) {
-            throw new \InvalidArgumentException('FETCH requires integer start/end before data source filters');
-        }
-        $arguments = [$filename, $consolidation];
-        if ($start !== null) { $arguments[] = $start; }
-        if ($end !== null) { $arguments[] = $end; }
-        return $this->execute(new Command('FETCH', array_merge($arguments, array_values($dataSources))));
+        return $this->execute(Command::fetch($filename, $consolidation, $start, $end, $dataSources));
+    }
+
+    public function fetchBin(string $filename, string $consolidation = 'AVERAGE', ?int $start = null,
+        ?int $end = null, array $dataSources = []): Response
+    {
+        return $this->execute(Command::fetch($filename, $consolidation, $start, $end, $dataSources, true));
     }
 
     public function executeBatch(Batch $batch): BatchResult
@@ -127,7 +121,9 @@ class Client
         $complete = false;
         try {
             $this->transport->writeAll($command->toWire());
-            $response = $this->reader->read([$this->transport, 'readLine']);
+            $response = $command->getName() === 'FETCHBIN'
+                ? $this->reader->readBinary([$this->transport, 'readLine'], [$this->transport, 'readBytes'])
+                : $this->reader->read([$this->transport, 'readLine']);
             $complete = true;
         } finally {
             if (!$complete) { $this->close(); }

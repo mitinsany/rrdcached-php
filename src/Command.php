@@ -9,7 +9,7 @@ class Command
 {
     /** @internal */
     private const NAMES = ['HELP', 'STATS', 'CREATE', 'UPDATE', 'FLUSH', 'FLUSHALL',
-        'PENDING', 'FORGET', 'QUEUE', 'FETCH', 'INFO', 'FIRST', 'LAST', 'QUIT', 'BATCH'];
+        'PENDING', 'FORGET', 'QUEUE', 'FETCH', 'FETCHBIN', 'INFO', 'FIRST', 'LAST', 'QUIT', 'BATCH'];
     /** @internal */
     private const BATCH_COMMANDS = ['CREATE', 'UPDATE', 'FLUSH', 'FORGET'];
     private $name;
@@ -53,6 +53,21 @@ class Command
         if (!$options) { throw new \InvalidArgumentException('CREATE options are required'); }
         if (!in_array('-O', $options, true)) { array_unshift($options, '-O'); }
         return new self('CREATE', array_merge([$filename], array_values($options)));
+    }
+
+    public static function fetch(string $filename, string $consolidation = 'AVERAGE', ?int $start = null,
+        ?int $end = null, array $dataSources = [], bool $binary = false): self
+    {
+        $functions = ['AVERAGE', 'MIN', 'MAX', 'LAST', 'HWPREDICT', 'MHWPREDICT',
+            'SEASONAL', 'DEVSEASONAL', 'DEVPREDICT', 'FAILURES'];
+        if (!in_array($consolidation, $functions, true)) { throw new \InvalidArgumentException('Invalid consolidation function'); }
+        if (($start === null && ($end !== null || $dataSources)) || ($end === null && $dataSources)) {
+            throw new \InvalidArgumentException('FETCH requires start/end before data source filters');
+        }
+        $arguments = [$filename, $consolidation];
+        if ($start !== null) { $arguments[] = $start; }
+        if ($end !== null) { $arguments[] = $end; }
+        return new self($binary ? 'FETCHBIN' : 'FETCH', array_merge($arguments, array_values($dataSources)));
     }
 
     public function toWire(): string
