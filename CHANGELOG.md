@@ -6,6 +6,12 @@ is used.
 
 ## [14.0.0] - 2026-12-08
 
+### Review fixes
+
+- Snapshot command arguments and enforce standalone CREATE -O before all option operands, including raw batches.
+- Accept named IPv6 scopes; handle the daemon recursive-create hint without desynchronizing following responses.
+- Bound the complete FETCHBIN wire response, including metadata, descriptors, values and terminators, to 64 MiB.
+
 ### Changed
 
 Use PHP 8.5 NoDiscard on Client::executeBatch(): silently dropping its result now emits the native warning, helping expose per-command failures. Assignment/inspection or an explicit void cast is accepted.

@@ -11,18 +11,14 @@ class ResponseReader
 {
     public function read(callable $readLine): Response
     {
-        list($code, $message) = $this->status($readLine);
+        list($code, $message, $size) = $this->status($readLine);
         $lines = [];
-        $size = strlen($message) + 16;
         for ($i = 0; $i < $code; ++$i) {
             $line = $readLine();
             if (!is_string($line) || substr($line, -1) !== "\n") {
                 throw new ProtocolException('Truncated response payload');
             }
-            $size += strlen($line);
-            if ($size > 67108864) {
-                throw new ProtocolException('Response exceeds 64 MiB');
-            }
+            $this->charge($size, strlen($line));
             $lines[] = substr($line, 0, -1);
         }
         return new Response($code, $message, $lines);
@@ -30,13 +26,15 @@ class ResponseReader
 
     public function readBinary(callable $readLine, callable $readBytes): Response
     {
-        list($code, $message) = $this->status($readLine);
+        list($code, $message, $size) = $this->status($readLine);
         if ($code < 0) { return new Response($code, $message); }
         $metadata = [];
         $lines = [];
         foreach (['FlushVersion', 'Start', 'End', 'Step', 'DSCount'] as $key) {
             $line = $readLine();
-            if (!is_string($line) || !preg_match('/\A'.$key.': ([0-9]+)\n\z/D', $line, $match)) {
+            if (!is_string($line)) { throw new ProtocolException('Truncated FETCHBIN header'); }
+            $this->charge($size, strlen($line));
+            if (!preg_match('/\A'.$key.': ([0-9]+)\n\z/D', $line, $match)) {
                 throw new ProtocolException('Invalid FETCHBIN metadata: '.$key);
             }
             $metadata[$key] = $this->unsigned($match[1]);
@@ -54,7 +52,9 @@ class ResponseReader
         $dataSets = [];
         for ($i = 0; $i < $metadata['DSCount']; ++$i) {
             $line = $readLine();
-            if (!is_string($line) || !preg_match('/\ADSName-([^:\r\n]+): BinaryData ([0-9]+) ([0-9]+) (BIG|LITTLE)\n\z/D', $line, $match)) {
+            if (!is_string($line)) { throw new ProtocolException('Truncated FETCHBIN header'); }
+            $this->charge($size, strlen($line));
+            if (!preg_match('/\ADSName-([^:\r\n]+): BinaryData ([0-9]+) ([0-9]+) (BIG|LITTLE)\n\z/D', $line, $match)) {
                 throw new ProtocolException('Invalid FETCHBIN data source descriptor');
             }
             $name = $match[1];
@@ -64,6 +64,7 @@ class ResponseReader
                 throw new ProtocolException('Invalid or oversized FETCHBIN records');
             }
             $cells += $count;
+            $this->charge($size, $count * 8 + 1);
             $payload = $readBytes($count * 8);
             if (!is_string($payload) || strlen($payload) !== $count * 8 || $readBytes(1) !== "\n") {
                 throw new ProtocolException('Truncated FETCHBIN payload or missing terminator');
@@ -77,12 +78,21 @@ class ResponseReader
     private function status(callable $readLine): array
     {
         $status = $readLine();
-        if (!is_string($status) || !preg_match('/^(-?[0-9]{1,9}) +([^\r\n]*)\n$/D', $status, $match)) {
+        if (!is_string($status)) { throw new ProtocolException('Truncated response status'); }
+        $size = 0;
+        $this->charge($size, strlen($status));
+        if (!preg_match('/^(-?[0-9]{1,9}) +([^\r\n]*)\n$/D', $status, $match)) {
             throw new ProtocolException('Invalid or truncated response status');
         }
         $code = (int) $match[1];
         if ($code > 100000) { throw new ProtocolException('Response advertises too many lines'); }
-        return [$code, $match[2]];
+        return [$code, $match[2], $size];
+    }
+
+    private function charge(int &$size, int $bytes): void
+    {
+        if ($bytes > 67108864 - $size) { throw new ProtocolException('Response exceeds 64 MiB'); }
+        $size += $bytes;
     }
 
     private function unsigned(string $digits): int
