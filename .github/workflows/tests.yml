@@ -11,6 +11,7 @@ permissions:
 jobs:
   unit:
     runs-on: ubuntu-22.04
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -32,8 +33,10 @@ jobs:
           - php: '8.6'
             composer: 'v2'
           - php: '8.0'
+            composer: 'v2'
             lowest: true
           - php: '8.6'
+            composer: 'v2'
             lowest: true
     name: PHP ${{ matrix.php }} / ${{ matrix.lowest && 'lowest' || 'highest' }}
     steps:
@@ -51,22 +54,14 @@ jobs:
         env:
           LOWEST: ${{ matrix.lowest && 'yes' || 'no' }}
           PHP_SERIES: ${{ matrix.php }}
-        run: |
-          if [ "$LOWEST" = yes ]; then
-            if [ "$PHP_SERIES" = '8.6' ]; then
-              composer update --no-interaction --prefer-dist --prefer-lowest --prefer-stable --with 'phpunit/phpunit:^13.0'
-            else
-              composer update --no-interaction --prefer-dist --prefer-lowest --prefer-stable
-            fi
-          else
-            composer update --no-interaction --prefer-dist
-          fi
+        run: sh tests/install-dev.sh
       - name: Syntax
         run: find src tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: composer test
 
   integration:
     runs-on: ubuntu-22.04
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
