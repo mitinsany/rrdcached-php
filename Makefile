@@ -1,7 +1,7 @@
-.PHONY: tests
+.PHONY: tests integration
 
 tests:
-	phpunit
+	composer test
 
-config-rrd:
-	true
+integration:
+	php tests/run-integration.php

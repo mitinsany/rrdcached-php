@@ -1,0 +1,84 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['5.4', '5.5', '5.6', '7.0', '7.1', '7.2', '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+        lowest: [false]
+        include:
+          - php: '5.4'
+            composer: '2.2'
+          - php: '5.5'
+            composer: '2.2'
+          - php: '5.6'
+            composer: '2.2'
+          - php: '7.0'
+            composer: '2.2'
+          - php: '7.1'
+            composer: '2.2'
+          - php: '5.4'
+            composer: '2.2'
+            lowest: true
+          - php: '8.6'
+            lowest: true
+    name: PHP ${{ matrix.php }} / ${{ matrix.lowest && 'lowest' || 'highest' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea # v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: ctype, dom, mbstring, xml, xmlwriter
+          coverage: none
+          tools: composer:${{ matrix.composer || 'v2' }}
+      - run: composer validate --strict
+      - name: Install dependencies
+        env:
+          LOWEST: ${{ matrix.lowest && 'yes' || 'no' }}
+          PHP_SERIES: ${{ matrix.php }}
+        run: |
+          if [ "$LOWEST" = yes ]; then
+            if [ "$PHP_SERIES" = '8.6' ]; then
+              composer update --no-interaction --prefer-dist --prefer-lowest --prefer-stable --with 'phpunit/phpunit:^13.0'
+            else
+              composer update --no-interaction --prefer-dist --prefer-lowest --prefer-stable
+            fi
+          else
+            composer update --no-interaction --prefer-dist
+          fi
+      - name: Syntax
+        run: find src tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: composer test
+
+  integration:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['5.4', '8.6']
+    name: Daemon / PHP ${{ matrix.php }} / TCP + Unix
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea # v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: ctype, dom, mbstring, xml, xmlwriter
+          coverage: none
+          tools: composer:${{ matrix.php == '5.4' && '2.2' || 'v2' }}
+      - run: sudo apt-get update && sudo apt-get install -y rrdcached rrdtool
+      - run: composer update --no-interaction --prefer-dist
+      - run: php tests/run-integration.php

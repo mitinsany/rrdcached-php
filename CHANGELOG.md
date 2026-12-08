@@ -6,7 +6,49 @@ is used.
 
 ## Unreleased
 
-### Documentation
+### Added
+
+- Explicit `Client` operations with structured Response values and separate
+  transport, protocol and daemon exceptions.
+- A TCP/Unix StreamTransport with complete writes, bounded response reads,
+  finite positive timeouts and idempotent connection cleanup.
+- Local Batch collections and BatchResult errors keyed by the daemon's original
+  one-based command numbers; successful and failed batches leave the next
+  response synchronized.
+- Isolated real-daemon tests for TCP and Unix sockets and a GitHub Actions matrix
+  for all 15 PHP minors from 5.4 through 8.6, including dependency-bound jobs.
+
+### Fixed
+
+- Successful UPDATE no longer throws when implicit creation is disabled.
+- Failed UPDATE never recursively retries or creates a file for arbitrary errors.
+- Partial writes are completed; zero-progress writes, EOF and timeout fail
+  explicitly and invalidate the connection.
+- Successful batch execution no longer disables later response parsing or
+  retains commands in client-global state.
+- Negative statuses are checked consistently and PENDING retains its data.
+- Empty stream slices are normalized across PHP 5.4 and current PHP.
+
+### Breaking changes and migration
+
+- PHP 5.4 is the explicit baseline; the initial tagged implementation is planned
+  to support all tested minors through PHP 8.6.
+- Replace `RrdCachedClient` construction with `Client::fromEndpoint()`; lifecycle
+  methods do not return booleans. Operations return Response, not mixed raw
+  strings/booleans. Read its message and payload directly.
+- UPDATE takes a list of complete samples, e.g. `['1700000000:12:24']`, instead
+  of joining a values array internally. Absolute timestamps are required.
+- CREATE is non-overwriting (`-O`). Use explicit `createAndUpdate()` when desired;
+  existing-file and other CREATE errors stop the sequence without retries.
+- Replace `batchBegin/batchCommit` with a separate Batch and `executeBatch()`;
+  inspect BatchResult errors. Batches are not atomic.
+- Direct socket access, raw write/parse state, automatic-creation properties,
+  journal-only WROTE and the unsafe FETCHBIN line reader are removed. Use FETCH;
+  a correct binary implementation is assessed separately in the roadmap.
+
+See [README migration examples](README.md#migration-from-the-original-client).
+
+### Documentation and version policy
 
 - Documented the proposed separation of transport, commands, response parsing,
   client operations and batches.
@@ -15,8 +57,14 @@ is used.
 - Set the planned legacy baseline to PHP 5.4 and replaced the proposed jump
   directly to PHP 8.2 with successive, justified modernization steps.
 
-No library implementation changes or stable releases have been made as part of
-this refactor yet. PHP compatibility remains to be established by tests.
+### Validation
+
+- Unit suite: 28 tests / 170 assertions on every PHP minor from 5.4 through 8.6.
+- Real rrdcached: 3 tests / 22 assertions per endpoint, TCP and Unix on PHP 5.4
+  and 8.6. Hosted CI results are recorded separately when available.
+
+No stable release has been published yet. This entry records the current
+implementation; future modernization entries will be based on each actual diff.
 
 Future release entries will state the minimum PHP version, concrete code and
 behavior changes, breaking changes, migration examples and actual validation.
