@@ -6,6 +6,33 @@ is used.
 
 ## [5.0.0] - 2026-12-08
 
+### Review fixes
+
+- Snapshot command arguments and enforce standalone CREATE -O before all option operands, including raw batches.
+- Accept named IPv6 scopes; handle the daemon recursive-create hint without desynchronizing following responses.
+
+### Custom transport migration (breaking)
+
+Implementers must use these exact method signatures; omitting the return types can cause a fatal compatibility error:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace RrdCached;
+
+interface TransportInterface
+{
+    public function connect(): void;
+    public function close(): void;
+    public function isConnected(): bool;
+    public function writeAll(string $bytes): void;
+    public function readLine(): string;
+    public function readBytes(int $length): string;
+}
+```
+
 ### Changed
 
 Adopt PHP 7.1 nullable declarations for optional HELP/FETCH arguments, void lifecycle returns, private internal constants and iterable Batch::fromCommands(). Iterables are fully materialized and validated before sending BATCH.
