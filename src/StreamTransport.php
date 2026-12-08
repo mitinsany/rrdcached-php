@@ -12,7 +12,7 @@ class StreamTransport implements TransportInterface
     private string $endpoint;
     private float $timeout;
     /** @var resource|null */
-    private $stream;
+    private mixed $stream = null;
     private string $buffer = '';
     private ?float $deadline = null;
     private int $operationDepth = 0;

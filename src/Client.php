@@ -10,12 +10,10 @@ use RrdCached\Exception\ServerException;
 /** Synchronous operations. Server errors never create or retry files implicitly. */
 class Client
 {
-    private TransportInterface $transport;
     private ResponseReader $reader;
 
-    public function __construct(TransportInterface $transport)
+    public function __construct(private TransportInterface $transport)
     {
-        $this->transport = $transport;
         $this->reader = new ResponseReader();
     }
 
@@ -125,9 +123,10 @@ class Client
         $complete = false;
         try {
             $this->transport->writeAll($command->toWire());
-            $response = $command->getName() === 'FETCHBIN'
-                ? $this->reader->readBinary([$this->transport, 'readLine'], [$this->transport, 'readBytes'])
-                : $this->reader->read([$this->transport, 'readLine']);
+            $response = match ($command->getName()) {
+                'FETCHBIN' => $this->reader->readBinary([$this->transport, 'readLine'], [$this->transport, 'readBytes']),
+                default => $this->reader->read([$this->transport, 'readLine']),
+            };
             $complete = true;
         } finally {
             if (!$complete) { $this->close(); }
