@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace RrdCached;
 
 /** A validated protocol command, independent of a connection. */
@@ -13,7 +15,7 @@ class Command
     private $name;
     private $arguments;
 
-    public function __construct($name, array $arguments = [])
+    public function __construct(string $name, array $arguments = [])
     {
         if (!is_string($name) || !in_array(strtoupper($name), self::NAMES, true)) {
             throw new \InvalidArgumentException('Unsupported command name');
@@ -28,12 +30,12 @@ class Command
         $this->arguments = array_values($arguments);
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->name;
     }
 
-    public static function update($filename, array $samples)
+    public static function update(string $filename, array $samples): self
     {
         if (!$samples) { throw new \InvalidArgumentException('At least one update sample is required'); }
         $value = '(?:U|[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)';
@@ -46,14 +48,14 @@ class Command
     }
 
     /** Creation is deliberately non-overwriting. */
-    public static function create($filename, array $options)
+    public static function create(string $filename, array $options): self
     {
         if (!$options) { throw new \InvalidArgumentException('CREATE options are required'); }
         if (!in_array('-O', $options, true)) { array_unshift($options, '-O'); }
         return new self('CREATE', array_merge([$filename], array_values($options)));
     }
 
-    public function toWire()
+    public function toWire(): string
     {
         $tokens = [$this->name];
         foreach ($this->arguments as $argument) {
@@ -62,7 +64,7 @@ class Command
         return implode(' ', $tokens)."\n";
     }
 
-    public function isBatchAllowed()
+    public function isBatchAllowed(): bool
     {
         return in_array($this->name, self::BATCH_COMMANDS, true);
     }

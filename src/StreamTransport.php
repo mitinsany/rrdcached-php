@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace RrdCached;
 
 use RrdCached\Exception\TransportException;
@@ -13,7 +15,7 @@ class StreamTransport implements TransportInterface
     private $stream;
     private $buffer = '';
 
-    public function __construct($endpoint = 'unix:///var/run/rrdcached.sock', $timeout = 5.0)
+    public function __construct(string $endpoint = 'unix:///var/run/rrdcached.sock', float $timeout = 5.0)
     {
         $tcp = is_string($endpoint)
             && preg_match('~\Atcp://(?:\[[0-9a-fA-F:.%]+\]|[^:/\s]+):([0-9]{1,5})\z~', $endpoint, $match)
@@ -55,9 +57,9 @@ class StreamTransport implements TransportInterface
 
     public function __destruct() { $this->close(); }
 
-    public function isConnected() { return is_resource($this->stream); }
+    public function isConnected(): bool { return is_resource($this->stream); }
 
-    public function writeAll($bytes)
+    public function writeAll(string $bytes)
     {
         $this->requireConnection();
         if (!is_string($bytes)) { throw new \InvalidArgumentException('Expected string bytes'); }
@@ -78,7 +80,7 @@ class StreamTransport implements TransportInterface
         }
     }
 
-    public function readLine()
+    public function readLine(): string
     {
         $this->requireConnection();
         while (true) {
@@ -94,7 +96,7 @@ class StreamTransport implements TransportInterface
         }
     }
 
-    public function readBytes($length)
+    public function readBytes(int $length): string
     {
         $this->requireConnection();
         if (!is_int($length) || $length < 0 || $length > 67108864) {
@@ -108,7 +110,7 @@ class StreamTransport implements TransportInterface
         return $bytes;
     }
 
-    private function readChunk($length)
+    private function readChunk(int $length): string
     {
         $complete = false;
         try {
@@ -128,7 +130,7 @@ class StreamTransport implements TransportInterface
         if (!$this->isConnected()) { throw new TransportException('Transport is not connected'); }
     }
 
-    private function fail($message)
+    private function fail(string $message)
     {
         $this->close();
         throw new TransportException($message.' ('.$this->endpoint.')');

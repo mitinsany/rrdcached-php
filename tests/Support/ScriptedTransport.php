@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace RrdCached\Tests;
 
 use RrdCached\Exception\TransportException;
@@ -14,16 +16,16 @@ class ScriptedTransport implements TransportInterface
     public function __construct(array $lines) { $this->lines = $lines; }
     public function connect() { $this->connected = true; }
     public function close() { $this->connected = false; }
-    public function isConnected() { return $this->connected; }
-    public function writeAll($bytes)
+    public function isConnected(): bool { return $this->connected; }
+    public function writeAll(string $bytes)
     {
         if (!$this->connected) { throw new TransportException('Not connected'); }
         $this->writes[] = $bytes;
     }
-    public function readLine()
+    public function readLine(): string
     {
         if (!$this->connected || !$this->lines) { throw new TransportException('No response available'); }
         return array_shift($this->lines);
     }
-    public function readBytes($length) { throw new \LogicException('Binary reads not scripted'); }
+    public function readBytes(int $length): string { throw new \LogicException('Binary reads not scripted'); }
 }

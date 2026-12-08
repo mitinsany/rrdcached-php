@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 // This runner is intentionally compatible with PHP 5.4.
 chdir(dirname(__DIR__));
 $phpunit = isset($argv[1]) ? $argv[1] : 'vendor/bin/phpunit';

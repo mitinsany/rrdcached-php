@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 spl_autoload_register(function ($class) {
     $prefix = 'RrdCached\\';
     if (strpos($class, $prefix) === 0) {

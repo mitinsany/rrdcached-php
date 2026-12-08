@@ -1,13 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace RrdCached;
 
 interface TransportInterface
 {
     public function connect();
     public function close();
-    public function isConnected();
-    public function writeAll($bytes);
-    public function readLine();
-    public function readBytes($length);
+    public function isConnected(): bool;
+    public function writeAll(string $bytes);
+    public function readLine(): string;
+    public function readBytes(int $length): string;
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace RrdCached\Tests;
 
 use RrdCached\StreamTransport;
@@ -93,8 +95,11 @@ class StreamTransportTest extends TestCase
         foreach (['http://example.com', 'tcp://localhost', 'unix://', "unix:///bad\0path"] as $endpoint) {
             $this->assertThrows('InvalidArgumentException', function () use ($endpoint) { new StreamTransport($endpoint); });
         }
-        foreach ([0, -1, INF, NAN, '2', null] as $timeout) {
+        foreach ([0, -1, INF, NAN] as $timeout) {
             $this->assertThrows('InvalidArgumentException', function () use ($timeout) { new StreamTransport('tcp://localhost:1234', $timeout); });
+        }
+        foreach (['2', null] as $timeout) {
+            $this->assertThrows('TypeError', function () use ($timeout) { new StreamTransport('tcp://localhost:1234', $timeout); });
         }
     }
 

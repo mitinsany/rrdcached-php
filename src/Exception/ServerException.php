@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace RrdCached\Exception;
 
 use RrdCached\Command;
@@ -17,6 +19,6 @@ class ServerException extends \RrdCached\RrdCachedException
         $this->response = $response;
     }
 
-    public function getCommand() { return $this->command; }
-    public function getResponse() { return $this->response; }
+    public function getCommand(): Command { return $this->command; }
+    public function getResponse(): Response { return $this->response; }
 }

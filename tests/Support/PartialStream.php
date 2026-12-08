@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace RrdCached\Tests;
 
 /** Deterministic stream I/O boundary, not a replacement for StreamTransport. */

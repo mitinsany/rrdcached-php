@@ -4,6 +4,24 @@ Versions are derived from immutable Git tags. The PHP requirement is recorded in
 the `composer.json` belonging to each tag; no explicit Composer `version` field
 is used.
 
+## 4.0.0 — prepared, not published
+
+### Changed
+
+Adopt PHP 7.0 scalar parameter and return declarations with strict_types in library source and tests. Native programming errors remain distinct from network/protocol failures; finally cleanup also protects Error exits.
+
+### Breaking changes
+
+Minimum PHP: >=5.6 → >=7.0. Scalar argument type violations from strict callers now raise TypeError rather than InvalidArgumentException or implicit acceptance. Stream timeouts are float parameters; integer values remain accepted by native PHP rules. Weak callers retain native scalar coercion.
+
+### Migration
+
+Pass correctly typed endpoint strings, numeric timeouts and integer response metadata; enable declare(strict_types=1) in consumers when coercion is undesirable. Older PHP installations can retain v3.0.0.
+
+### Validation
+
+Unit tests passed on PHP 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+
 ## 3.0.0 — prepared, not published
 
 ### Changed

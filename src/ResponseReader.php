@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace RrdCached;
 
 use RrdCached\Exception\ProtocolException;
@@ -7,7 +9,7 @@ use RrdCached\Exception\ProtocolException;
 /** Reads one complete, bounded text response, never a FETCHBIN payload. */
 class ResponseReader
 {
-    public function read(callable $readLine)
+    public function read(callable $readLine): Response
     {
         $status = $readLine();
         if (!is_string($status) || !preg_match('/^(-?[0-9]{1,9}) +([^\r\n]*)\n$/D', $status, $match)) {
