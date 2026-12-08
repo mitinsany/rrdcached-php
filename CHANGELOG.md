@@ -4,6 +4,24 @@ Versions are derived from immutable Git tags. The PHP requirement is recorded in
 the `composer.json` belonging to each tag; no explicit Composer `version` field
 is used.
 
+## 12.0.0 — prepared, not published
+
+### Changed
+
+Use PHP 8.3 Override attributes on all transport interface implementations and typed command-name/eligibility constants. Batch syntax checking uses the PHP 8.3 multi-file CLI lint feature.
+
+### Breaking changes
+
+Minimum PHP: >=8.2 → >=8.3. Minimum PHP is 8.3. Interface implementation typos are now rejected by the compiler through Override metadata; public call signatures are unchanged.
+
+### Migration
+
+Custom transport implementations should mirror the interface signatures and may adopt Override too. Existing client and enum calls remain valid. Older PHP installations can retain v11.0.0.
+
+### Validation
+
+Unit tests passed on PHP 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+
 ## 11.0.0 — prepared, not published
 
 ### Changed

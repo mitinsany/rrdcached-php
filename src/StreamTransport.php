@@ -33,6 +33,7 @@ class StreamTransport implements TransportInterface
         $this->timeout = $timeout;
     }
 
+    #[\Override]
     public function connect(): void
     {
         if ($this->isConnected()) { return; }
@@ -49,6 +50,7 @@ class StreamTransport implements TransportInterface
         }
     }
 
+    #[\Override]
     public function close(): void
     {
         if (is_resource($this->stream)) { fclose($this->stream); }
@@ -60,8 +62,10 @@ class StreamTransport implements TransportInterface
 
     public function __destruct() { $this->close(); }
 
+    #[\Override]
     public function isConnected(): bool { return is_resource($this->stream); }
 
+    #[\Override]
     public function beginOperation(): void
     {
         $this->requireConnection();
@@ -69,12 +73,14 @@ class StreamTransport implements TransportInterface
         ++$this->operationDepth;
     }
 
+    #[\Override]
     public function endOperation(): void
     {
         if ($this->operationDepth > 0) { --$this->operationDepth; }
         if ($this->operationDepth === 0) { $this->deadline = null; }
     }
 
+    #[\Override]
     public function writeAll(string $bytes): void
     {
         $this->requireConnection();
@@ -98,6 +104,7 @@ class StreamTransport implements TransportInterface
         }
     }
 
+    #[\Override]
     public function readLine(): string
     {
         $this->beginOperation();
@@ -122,6 +129,7 @@ class StreamTransport implements TransportInterface
         }
     }
 
+    #[\Override]
     public function readBytes(int $length): string
     {
         $this->requireConnection();
