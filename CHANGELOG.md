@@ -6,6 +6,12 @@ is used.
 
 ## [12.0.0] - 2026-12-08
 
+### Review fixes
+
+- Snapshot command arguments and enforce standalone CREATE -O before all option operands, including raw batches.
+- Accept named IPv6 scopes; handle the daemon recursive-create hint without desynchronizing following responses.
+- Bound the complete FETCHBIN wire response, including metadata, descriptors, values and terminators, to 64 MiB.
+
 ### Changed
 
 Use PHP 8.3 Override attributes on all transport interface implementations and typed command-name/eligibility constants. Batch syntax checking uses the PHP 8.3 multi-file CLI lint feature.

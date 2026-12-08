@@ -130,4 +130,29 @@ class BatchTest extends TestCase
         $this->assertTrue($client->executeBatch(Batch::fromCommands($commands))->isSuccess());
         $this->assertSame(["BATCH\n", "FLUSH x\n", "FORGET x\n", ".\n"], $transport->writes);
     }
+
+    public function testKnownDaemonContinuationRemainsAttachedToItsBatchError()
+    {
+        $transport = new ScriptedTransport(["0 go\n", "3 errors\n", "1 No permission to recursively create: missing\n",
+            "Did you pass -R to the daemon?\n", "2 file missing\n", "0 next\n"]);
+        $client = new Client($transport);
+        $client->connect();
+        $result = $client->executeBatch($this->batch());
+        $errors = $result->getErrors();
+        $this->assertSame([1, 2], array_keys($errors));
+        $this->assertSame("No permission to recursively create: missing\nDid you pass -R to the daemon?", $errors[1]['message']);
+        $this->assertSame('next', $client->stats()->getMessage());
+    }
+
+
+    public function testUnrelatedUnnumberedBatchLineIsStillRejected()
+    {
+        $transport = new ScriptedTransport(["0 go\n", "2 errors\n", "1 file missing\n", "Did you pass -R to the daemon?\n"]);
+        $client = new Client($transport);
+        $client->connect();
+        $batch = $this->batch();
+        $this->assertThrows('RrdCached\\Exception\\ProtocolException', function () use ($client, $batch) { return $client->executeBatch($batch); });
+        $this->assertFalse($client->isConnected());
+    }
+
 }
