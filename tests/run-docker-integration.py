@@ -22,9 +22,11 @@ def main():
     parser.add_argument("--php-image", required=True)
     parser.add_argument("--daemon-image", required=True)
     parser.add_argument("--phpunit", type=pathlib.Path, required=True)
+    parser.add_argument("--project-root", type=pathlib.Path,
+                        default=pathlib.Path(__file__).resolve().parent.parent)
     args = parser.parse_args()
     phpunit = args.phpunit.resolve(strict=True)
-    root = pathlib.Path(__file__).resolve().parent.parent
+    root = args.project_root.resolve(strict=True)
     directory = pathlib.Path(tempfile.mkdtemp(prefix="rrdcached-docker-"))
     container = None
     try:

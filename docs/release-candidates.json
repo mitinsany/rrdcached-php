@@ -1,0 +1,142 @@
+{
+  "status": "prepared-unpublished",
+  "date": "2026-12-08",
+  "version_source": "immutable Git tags; no composer.json version field",
+  "releases": [
+    {
+      "tag": "v1.0.0",
+      "php": ">=5.4 <8.7",
+      "commit": "292d6e6858b9ce71418f6b8f992463768708acd4",
+      "source_commit": "bc2638befd5fdc995cc3c98911775f8b5e8890bd",
+      "minimum_php": "5.4",
+      "changes": "Transport, commands, responses, client, batch, tests and CI foundation",
+      "notes": "release-notes/v1.0.0.md"
+    },
+    {
+      "tag": "v2.0.0",
+      "commit": "bbb69f3f94dfc018d07519af463cf43246c99a3c",
+      "php": ">=5.5 <8.7",
+      "source_commit": "bc9b248b8b4420def03682be9937413d5e5d5455",
+      "minimum_php": "5.5",
+      "changes": "finally cleanup",
+      "notes": "release-notes/v2.0.0.md"
+    },
+    {
+      "tag": "v3.0.0",
+      "commit": "9da37fdb7dc6c57908ff47729e2e49dfcfc3459e",
+      "php": ">=5.6 <8.7",
+      "source_commit": "0dd4ee8b0710d8d2aff1410d966e62dc585ca0e9",
+      "minimum_php": "5.6",
+      "changes": "Constant arrays and variadic Batch::of",
+      "notes": "release-notes/v3.0.0.md"
+    },
+    {
+      "tag": "v4.0.0",
+      "commit": "e454c4524464a747118c77c0abe5c5402710a531",
+      "php": ">=7.0 <8.7",
+      "source_commit": "117feeb4d9a671a35932fd2dab3d81aa7b2c23e4",
+      "minimum_php": "7.0",
+      "changes": "Scalar/return types and strict callers",
+      "notes": "release-notes/v4.0.0.md"
+    },
+    {
+      "tag": "v5.0.0",
+      "commit": "bb40b29e8459917a88562c90d7f3709d87b4f9aa",
+      "php": ">=7.1 <8.7",
+      "source_commit": "979668e6df69371afdbfe847afa37de47b128836",
+      "minimum_php": "7.1",
+      "changes": "Nullable/void/iterable contracts",
+      "notes": "release-notes/v5.0.0.md"
+    },
+    {
+      "tag": "v6.0.0",
+      "commit": "cfb5fa4d12e805d22bb4048ebc29aedbf7a889b1",
+      "php": ">=7.2 <8.7",
+      "source_commit": "7350d3073232efe49d7f03d2329f9e06e92a6eed",
+      "minimum_php": "7.2",
+      "changes": "Bounded endian-aware FETCHBIN",
+      "notes": "release-notes/v6.0.0.md"
+    },
+    {
+      "tag": "v7.0.0",
+      "commit": "d0a26c97afee6383668503e0de4fc3b251703047",
+      "php": ">=7.3 <8.7",
+      "source_commit": "1fa03cbe658367a3f80bc7184e7df08c816f9715",
+      "minimum_php": "7.3",
+      "changes": "Monotonic total deadlines",
+      "notes": "release-notes/v7.0.0.md"
+    },
+    {
+      "tag": "v8.0.0",
+      "commit": "c01853287027b22dc87185274e49cfe70756e365",
+      "php": ">=7.4 <8.7",
+      "source_commit": "f23032923ca987fbfcfd780e061b0455e4143f7c",
+      "minimum_php": "7.4",
+      "changes": "Typed properties",
+      "notes": "release-notes/v8.0.0.md"
+    },
+    {
+      "tag": "v9.0.0",
+      "commit": "e47de10811fc4695fa3d1cc62905b223e2b70995",
+      "php": ">=8.0 <8.7",
+      "source_commit": "f4581cbda8cc6d8eaeaafb4dfd632a8fc56b68db",
+      "minimum_php": "8.0",
+      "changes": "Constructor promotion, match and named arguments",
+      "notes": "release-notes/v9.0.0.md"
+    },
+    {
+      "tag": "v10.0.0",
+      "commit": "193127088250eed6cd900ba6dcece770afc59233",
+      "php": ">=8.1 <8.7",
+      "source_commit": "4916fc313ea766c23bd751f501c3212f88896a17",
+      "minimum_php": "8.1",
+      "changes": "Enums, readonly fields, lists and first-class callables",
+      "notes": "release-notes/v10.0.0.md"
+    },
+    {
+      "tag": "v11.0.0",
+      "commit": "71bb2d7ace361b9f74a5020d679712a41f1f82b7",
+      "php": ">=8.2 <8.7",
+      "source_commit": "bd32c1190ee055ecab015478917d2d320c530d97",
+      "minimum_php": "8.2",
+      "changes": "Final readonly value classes",
+      "notes": "release-notes/v11.0.0.md"
+    },
+    {
+      "tag": "v12.0.0",
+      "commit": "e69f0ec5f7a7de87473992b5895dc52d1cfb62a6",
+      "php": ">=8.3 <8.7",
+      "source_commit": "ad44a2e8a4d9d6ce435913bbe42dd9bd069e58b9",
+      "minimum_php": "8.3",
+      "changes": "Override and typed constants",
+      "notes": "release-notes/v12.0.0.md"
+    },
+    {
+      "tag": "v13.0.0",
+      "commit": "80440e6b37bfa99f528b3a4fa53722bf303eabee",
+      "php": ">=8.4 <8.7",
+      "source_commit": "a026726c915d058e31faa93db5551edeca24c161",
+      "minimum_php": "8.4",
+      "changes": "Property hooks and asymmetric visibility",
+      "notes": "release-notes/v13.0.0.md"
+    },
+    {
+      "tag": "v14.0.0",
+      "commit": "5f162bba13037247bb1becde8dfd3cc17881b4c4",
+      "php": ">=8.5 <8.7",
+      "source_commit": "09da36a8e02af69cbedcd8b820bf72d76d8a67cc",
+      "minimum_php": "8.5",
+      "changes": "NoDiscard batch result handling",
+      "notes": "release-notes/v14.0.0.md"
+    },
+    {
+      "tag": "v15.0.0",
+      "commit": "826e74a2bcdd6a8d9c2a82ee2f28c318b1241293",
+      "php": ">=8.6 <8.7",
+      "source_commit": "6e9962c87e01fedf68b1e8fcc609a7a5a6794f75",
+      "minimum_php": "8.6",
+      "changes": "Time\\Duration and explicit endian modifiers",
+      "notes": "release-notes/v15.0.0.md"
+    }
+  ]
+}

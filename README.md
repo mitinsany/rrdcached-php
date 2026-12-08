@@ -1,8 +1,8 @@
 # rrdcached-php
 
 A synchronous TCP/Unix client for RRDCacheD with explicit errors and batches.
-This release targets PHP 8.6; earlier tagged majors retain older PHP support. Release preparation is in
-progress; compatibility claims for a release are backed by its own CI results.
+This release targets PHP 8.6; earlier tagged majors retain older PHP support. Each tagged release declares its PHP minimum; regression tests and CI verify
+the supported range.
 
 ```php
 use RrdCached\Client;
@@ -108,7 +108,7 @@ no I/O; a batch can be reused explicitly and never leaves a global batch flag.
   values. Limits: 4096 data sources and 1,000,000 decoded values per response.
   Metadata/descriptor lines remain available through `getLines()`.
 
-See [the changelog](CHANGELOG.md), [PHP modernization roadmap](docs/php-language-roadmap.md)
+See [prepared release lines](docs/release-lines.md), [the changelog](CHANGELOG.md), [PHP modernization roadmap](docs/php-language-roadmap.md)
 and [release procedure](docs/releases.md). The roadmap lists proposals separately
 from implemented changes; every raised PHP minimum is a breaking release.
 
@@ -124,6 +124,8 @@ php tests/run-integration.php
 The integration runner uses temporary storage, a private socket and an ephemeral
 localhost TCP port. It cleans up its daemon and files; no system daemon is used.
 You can supply a PHPUnit PHAR path and `tcp` / `unix` / `both` as runner arguments.
-GitHub Actions tests every declared PHP minor, dependency bounds and real-daemon
-integration at the compatibility endpoints. PHPUnit is a development dependency
+Each release workflow tests its declared PHP minors, dependency bounds and
+real-daemon integration at the compatibility endpoints. The development workflow
+also checks the minimum runtime of every prepared older release from the exact
+commit in the release manifest. PHPUnit is a development dependency
 and its compatible version is resolved for the selected runtime.

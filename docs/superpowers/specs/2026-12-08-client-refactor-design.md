@@ -1,6 +1,6 @@
 # RRDCacheD client refactor
 
-Status: architecture agreed in principle; language progression and changelog requirements updated following user clarification. Implementation plan pending. Date: 2026-12-08.
+Status: implemented as successive release candidates; final independent review and publication decision pending. Date: 2026-12-08.
 
 ## Intent and agreed constraints
 

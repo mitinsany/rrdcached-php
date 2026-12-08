@@ -30,3 +30,40 @@ to GPL-3.0-only; no additional license permission is asserted.
 
 These are local results. Hosted CI runs and later modernization stages are
 recorded separately, not inferred from this baseline.
+
+## Hosted baseline workflow
+
+[GitHub Actions run 48087974481](https://github.com/mitinsany/rrdcached-php/actions/runs/48087974481) completed successfully: all 19 jobs on baseline commit `2dcab7f`, including all PHP minors, lowest-dependency endpoint jobs and TCP/Unix integration. The later callback cleanup regression and modernization stages have their own local results; this run does not certify later commits.
+
+## Prepared release audit
+
+The exact commits in [the release manifest](release-candidates.json) were extracted
+with `git archive`. All 15 Composer manifests declare the expected PHP minimum
+and omit `version`; all 15 workflows pass actionlint. Preparation changed workflow/tool installation, release documentation and a
+strengthened partial-write fixture, never library source. A mutation replacing
+the write loop with a single write was confirmed to fail the fixture, proving
+that it exercises short fwrite returns rather than PHP wrapper-internal retries.
+
+All **120** declared release/PHP pairs passed unit tests again against the
+immutable archive snapshots, with warnings treated as failures on modern runners.
+Each of the **15** minimum runtimes passed both TCP and Unix integration against
+an isolated daemon, with independent rrdtool checks of persisted timestamps.
+The latest implementation has **51 tests / 271 assertions** and **3 integration
+tests / 25 assertions per endpoint** when rrdtool runs in the same container.
+
+These are local archive checks. Final hosted workflow and Composer resolution
+results are appended when those executions complete.
+
+## Composer distribution checks
+
+All **21** isolated Composer checks passed against annotated tags in a private
+local VCS fixture, using the exact candidate commits. Every PHP minor selected
+its highest compatible major and the installed package actually autoloaded and
+serialized an UPDATE on that runtime. Additional cases verified an explicit
+major pin, two permitted lines, a transitive dependency pin, rejection of PHP
+5.3/8.7 and rejection of the modern line on PHP 5.4. No stable tags were published
+to perform these checks.
+
+[Machine-readable results](release-validation.json) record exact commits, runtime
+pairs and selection results. PHPUnit 13.0.0 also passed the final 51/271 suite
+with unexpected warnings treated as failures.

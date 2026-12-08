@@ -11,6 +11,7 @@ permissions:
 jobs:
   unit:
     runs-on: ubuntu-22.04
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -20,6 +21,7 @@ jobs:
           - php: '8.6'
             composer: 'v2'
           - php: '8.6'
+            composer: 'v2'
             lowest: true
     name: PHP ${{ matrix.php }} / ${{ matrix.lowest && 'lowest' || 'highest' }}
     steps:
@@ -44,6 +46,7 @@ jobs:
 
   integration:
     runs-on: ubuntu-22.04
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -65,3 +68,56 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y rrdcached rrdtool
       - run: composer update --no-interaction --prefer-dist
       - run: php tests/run-integration.php
+
+  release-matrix:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - id: matrix
+        name: Read prepared compatibility lines
+        run: |
+          python3 - <<'PY'
+          import json, os
+          with open('docs/release-candidates.json') as source:
+              releases = json.load(source)['releases']
+          legacy = {'5.4', '5.5', '5.6', '7.0', '7.1'}
+          matrix = {'include': [
+              {'php': release['minimum_php'], 'commit': release['commit'],
+               'tag': release['tag'],
+               'composer': '2.2' if release['minimum_php'] in legacy else 'v2'}
+              for release in releases[:-1]
+          ]}
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('matrix=' + json.dumps(matrix) + '\n')
+          PY
+
+  compatibility:
+    needs: release-matrix
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.release-matrix.outputs.matrix) }}
+    name: Release ${{ matrix.tag }} / PHP ${{ matrix.php }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ matrix.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea # v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: ctype, dom, mbstring, xml, xmlwriter
+          coverage: none
+          tools: composer:${{ matrix.composer }}
+      - run: composer validate --strict
+      - run: composer update --no-interaction --prefer-dist
+      - name: Syntax
+        run: find src tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: composer test

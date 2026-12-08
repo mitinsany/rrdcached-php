@@ -11,10 +11,14 @@ class PartialStream
     public static $limit;
     public static $written;
     public static $throw = false;
+    public static $calls = 0;
     public function stream_open($path, $mode, $options, &$openedPath) { return true; }
     public function stream_write($data)
     {
         if (self::$throw) { throw new \RuntimeException('I/O callback failed'); }
+        // Force fwrite itself to return a short write: PHP otherwise keeps
+        // calling stream_write internally until the whole input is consumed.
+        if (self::$limit > 0 && ++self::$calls % 2 === 0) { return 0; }
         $chunk = substr($data, 0, self::$limit);
         self::$written .= $chunk;
         return strlen($chunk);
