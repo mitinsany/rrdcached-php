@@ -52,8 +52,7 @@ an isolated daemon, with independent rrdtool checks of persisted timestamps.
 The latest implementation has **58 tests / 294 assertions** and **7 integration
 tests / 38 assertions per endpoint** when rrdtool runs in the same container.
 
-These are local archive checks. Final hosted workflow and Composer resolution
-results are appended when those executions complete.
+These archive checks are local; hosted executions are identified separately below.
 
 ## Composer distribution checks
 
@@ -67,7 +66,8 @@ to perform these checks.
 
 [Machine-readable results](release-validation.json) record exact commits, runtime
 pairs and selection results. PHPUnit 13.0.0 also passed the final 58/294 suite
-with unexpected warnings treated as failures.
+with unexpected warnings treated as failures. The final suite also passed with
+PHPUnit 13.5.2 (highest resolved tooling).
 
 ## Independent review correction pass
 
@@ -80,3 +80,16 @@ against the exact reviewed commits now listed in the manifest.
 
 [Pre-correction family workflow](https://github.com/mitinsany/rrdcached-php/actions/runs/48099872715)
 passed for `cfaf3f3`; it does not certify the subsequent correction pass.
+
+## Final correction workflow
+
+[Run 48103792344](https://github.com/mitinsany/rrdcached-php/actions/runs/48103792344)
+checks code commit `4bf10f57c681629097c6ac7b8b2cd1499c6617e9`, including
+all 14 older release minima, highest/lowest tooling for the modern line and
+TCP/Unix daemon integration. Consult the linked run for its recorded conclusion;
+a run in progress must not be treated as passed. Later documentation-only
+commits retain the same library, tests, workflow and candidate commit catalog.
+
+All 15 annotated tags have been created locally and verified against the catalog.
+They have not been pushed; GitHub Releases and Packagist publication remain pending
+the publication decision.

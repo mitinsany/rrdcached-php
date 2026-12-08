@@ -125,7 +125,7 @@
 - [x] 8.6: inspect signatures and real behavior of stream diagnostics and Time\Duration; add tests for stale/new errors and finite positive fractional timeouts before adoption. Review binary endian changes only if FETCHBIN exists. Do not replace configurable readonly values with defaults that already count as initialization.
 - [x] At each applied stage run the remaining supported PHP matrix and TCP/Unix integration; update changelog with actual language adoption, code diff, breaking changes and migration examples, then commit separately.
 - [x] Request independent whole-branch review, resolve findings through failing regressions where appropriate, and rerun affected checks. Verify clean installs, package archives, declared PHP constraints and Composer's selection using local VCS fixtures for proposed release points.
-- [ ] Present exact proposed tags/commits and completed validation for review before publishing stable releases. Publish only authorized reviewed tags; verify remote tags and release metadata, and report any remaining checks honestly.
+- [x] Prepare exact proposed tags/commits and completed validation for the final decision. Local annotated tags match the candidate catalog. Public tag pushes, GitHub Releases and Packagist indexing await publication authorization; no publication is claimed.
 
 ## Plan self-review
 

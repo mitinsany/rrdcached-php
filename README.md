@@ -31,7 +31,8 @@ compatible newer PHP. The library itself has no runtime package dependencies.
 Operations return `Response` with `getCode()`, `getMessage()`, `getLines()` and
 `isSuccess()`. A positive code is a payload-line count, not a failure. Negative
 daemon statuses throw `RrdCached\Exception\ServerException`, preserving the
-command and response. A normal server rejection leaves the connection usable.
+command and response. A normal server rejection leaves the connection usable. A recursive-create
+rejection with a known uncounted daemon hint closes it to avoid ambiguous framing.
 Transport and invalid-protocol failures close it; the caller must explicitly
 reconnect. Commands are never replayed automatically.
 
@@ -58,7 +59,8 @@ are publicly readable and readonly; their existing getters remain available.
 UPDATE takes complete samples with absolute integer timestamps; `N` is not sent
 to the daemon. Sample values are numeric or `U`. CREATE options are separate
 tokens, for example `['-s', '60', '-b', '1699999800', 'DS:x:GAUGE:600:U:U',
-'RRA:AVERAGE:0.5:1:60']`. CREATE always includes `-O`, preventing overwrites.
+'RRA:AVERAGE:0.5:1:60']`. Every CREATE, including raw batch commands, inserts a standalone `-O` immediately
+after the filename, preventing overwrites even when an option operand is `-O`.
 `createAndUpdate($file, $options, $samples)` validates both commands, creates,
 then updates once. An existing file or other creation failure is reported and
 stops the sequence. The sequence is not atomic.
