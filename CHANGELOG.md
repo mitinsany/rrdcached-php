@@ -4,7 +4,7 @@ Versions are derived from immutable Git tags. The PHP requirement is recorded in
 the `composer.json` belonging to each tag; no explicit Composer `version` field
 is used.
 
-## 13.0.0 — prepared, not published
+## [13.0.0] - 2026-12-08
 
 ### Changed
 
@@ -20,9 +20,9 @@ Read $client->connected or $batch->commands directly if convenient; continue usi
 
 ### Validation
 
-Unit tests passed on PHP 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+Unit tests passed on PHP 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints.
 
-## 12.0.0 — prepared, not published
+## [12.0.0] - 2026-12-08
 
 ### Changed
 
@@ -38,9 +38,9 @@ Custom transport implementations should mirror the interface signatures and may 
 
 ### Validation
 
-Unit tests passed on PHP 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+Unit tests passed on PHP 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints.
 
-## 11.0.0 — prepared, not published
+## [11.0.0] - 2026-12-08
 
 ### Changed
 
@@ -56,9 +56,9 @@ Use composition around value objects instead of subclassing. Store application-s
 
 ### Validation
 
-Unit tests passed on PHP 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+Unit tests passed on PHP 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints.
 
-## 10.0.0 — prepared, not published
+## [10.0.0] - 2026-12-08
 
 ### Changed
 
@@ -74,9 +74,9 @@ Prefer ConsolidationFunction::AVERAGE in fetch/fetchBin; existing valid strings 
 
 ### Validation
 
-Unit tests passed on PHP 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+Unit tests passed on PHP 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints.
 
-## 9.0.0 — prepared, not published
+## [9.0.0] - 2026-12-08
 
 ### Changed
 
@@ -92,9 +92,9 @@ Existing positional calls continue to work; named calls such as update(filename:
 
 ### Validation
 
-Unit tests passed on PHP 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+Unit tests passed on PHP 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints.
 
-## 8.0.0 — prepared, not published
+## [8.0.0] - 2026-12-08
 
 ### Changed
 
@@ -110,9 +110,9 @@ Existing operation calls remain valid. Reconnect and idempotent close behavior a
 
 ### Validation
 
-Unit tests passed on PHP 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+Unit tests passed on PHP 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints.
 
-## 7.0.0 — prepared, not published
+## [7.0.0] - 2026-12-08
 
 ### Changed
 
@@ -128,9 +128,9 @@ Custom transports must implement the two grouping methods. If a large batch prev
 
 ### Validation
 
-Unit tests passed on PHP 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+Unit tests passed on PHP 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints.
 
-## 6.0.0 — prepared, not published
+## [6.0.0] - 2026-12-08
 
 ### Changed
 
@@ -146,9 +146,9 @@ Use $client->fetchBin($file, $cf, $start, $end)->getDataSets(); inspect data-sou
 
 ### Validation
 
-Unit tests passed on PHP 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+Unit tests passed on PHP 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints.
 
-## 5.0.0 — prepared, not published
+## [5.0.0] - 2026-12-08
 
 ### Changed
 
@@ -164,9 +164,9 @@ Use Batch::fromCommands($iterable) for arrays or generators. An iterable that th
 
 ### Validation
 
-Unit tests passed on PHP 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+Unit tests passed on PHP 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints.
 
-## 4.0.0 — prepared, not published
+## [4.0.0] - 2026-12-08
 
 ### Changed
 
@@ -182,9 +182,9 @@ Pass correctly typed endpoint strings, numeric timeouts and integer response met
 
 ### Validation
 
-Unit tests passed on PHP 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+Unit tests passed on PHP 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints.
 
-## 3.0.0 — prepared, not published
+## [3.0.0] - 2026-12-08
 
 ### Changed
 
@@ -200,9 +200,9 @@ Optionally replace manual batch assembly with Batch::of($update, $flush); zero a
 
 ### Validation
 
-Unit tests passed on PHP 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+Unit tests passed on PHP 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints.
 
-## 2.0.0 — prepared, not published
+## [2.0.0] - 2026-12-08
 
 ### Changed
 
@@ -218,9 +218,9 @@ No call-site changes are required on PHP 5.5+; retain v1.0.0 on PHP 5.4. Older P
 
 ### Validation
 
-Unit tests passed on PHP 5.5, 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints. No tag has been published.
+Unit tests passed on PHP 5.5, 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. TCP/Unix integration passed at the supported endpoints.
 
-## 1.0.0 — prepared, not published
+## [1.0.0] - 2026-12-08
 
 ### Added
 
@@ -281,8 +281,7 @@ See [README migration examples](README.md#migration-from-the-original-client).
 - Real rrdcached: 3 tests / 22 assertions per endpoint, TCP and Unix on PHP 5.4
   and 8.6. Hosted CI results are recorded separately when available.
 
-No stable release has been published yet. This entry records the current
-implementation; future modernization entries will be based on each actual diff.
+This entry records the implementation and validation of the PHP 5.4 foundation.
 
 Future release entries will state the minimum PHP version, concrete code and
 behavior changes, breaking changes, migration examples and actual validation.

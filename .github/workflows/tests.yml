@@ -11,6 +11,7 @@ permissions:
 jobs:
   unit:
     runs-on: ubuntu-22.04
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -24,8 +25,10 @@ jobs:
           - php: '8.6'
             composer: 'v2'
           - php: '8.4'
+            composer: 'v2'
             lowest: true
           - php: '8.6'
+            composer: 'v2'
             lowest: true
     name: PHP ${{ matrix.php }} / ${{ matrix.lowest && 'lowest' || 'highest' }}
     steps:
@@ -50,6 +53,7 @@ jobs:
 
   integration:
     runs-on: ubuntu-22.04
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
