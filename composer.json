@@ -2,7 +2,7 @@
     "name": "mitinsany/rrdcached-php",
     "description": "PHP wrapper for RRDCache daemon",
     "homepage": "https://github.com/MitinSany/rrdcached-php",
-    "license": "GPL-3.0-only",
+    "license": "MIT",
     "require": {
         "php": ">=8.3 <8.7"
     },
