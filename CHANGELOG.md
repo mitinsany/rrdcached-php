@@ -6,6 +6,11 @@ is used.
 
 ## [3.0.0] - 2026-12-08
 
+### Review fixes
+
+- Snapshot command arguments and enforce standalone CREATE -O before all option operands, including raw batches.
+- Accept named IPv6 scopes; handle the daemon recursive-create hint without desynchronizing following responses.
+
 ### Changed
 
 Use PHP 5.6 constant arrays for command names/batch eligibility and a typed variadic Batch::of(Command ...$commands) factory preserving order and eager validation.
